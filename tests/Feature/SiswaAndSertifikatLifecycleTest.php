@@ -71,7 +71,9 @@ class SiswaAndSertifikatLifecycleTest extends TestCase
             ->assertOk()
             ->assertSee($cert->nomor_sertifikat)
             ->assertSee('Sangat Baik')
-            ->assertSee('RUBRIK PENILAIAN');
+            ->assertSee('template-sertifikat.jpg')
+            ->assertSee('stempel-allfirst.png')
+            ->assertSee('ttd-asrul.png');
 
         // Admin can view & print any student's certificate
         $this->actingAs($admin)
