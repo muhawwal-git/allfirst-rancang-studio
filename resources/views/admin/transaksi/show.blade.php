@@ -8,8 +8,8 @@
         <div class="bg-white rounded-2xl border border-[#E2E8F0] p-6 max-w-[820px] w-full shadow-xl grid grid-cols-1 md:grid-cols-12 gap-6">
             <!-- Left Column: Pratinjau Bukti Transfer (fill: #111827) -->
             <div class="md:col-span-5 rounded-xl bg-[#111827] p-6 flex flex-col items-center justify-center text-center min-h-[360px]">
-                @if($transaksi->bukti_pembayaran && \Illuminate\Support\Facades\Storage::disk('public')->exists($transaksi->bukti_pembayaran))
-                    <img src="{{ asset('storage/' . $transaksi->bukti_pembayaran) }}"
+                @if($transaksi->bukti_pembayaran && (\Illuminate\Support\Facades\Storage::disk('local')->exists($transaksi->bukti_pembayaran) || \Illuminate\Support\Facades\Storage::disk('public')->exists($transaksi->bukti_pembayaran)))
+                    <img src="{{ route('transaksi.bukti', $transaksi->nomor_invoice) }}"
                          alt="Bukti Transfer {{ $transaksi->nomor_invoice }}"
                          class="max-h-[260px] w-auto object-contain rounded-lg mb-3 border border-slate-700">
                 @else

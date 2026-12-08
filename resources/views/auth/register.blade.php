@@ -111,13 +111,13 @@
 
                     <!-- Asal Kampus / Instansi Field (Opsional) -->
                     <div class="space-y-1.5">
-                        <label for="instansi" class="block text-sm font-semibold text-[#0F172A]">
+                        <label for="instansi_asal" class="block text-sm font-semibold text-[#0F172A]">
                             Asal Kampus / Instansi <span class="text-xs font-normal text-[#64748B]">(Opsional — Kosongkan jika Umum)</span>
                         </label>
                         <input type="text"
-                               id="instansi"
-                               name="instansi"
-                               value="{{ old('instansi') }}"
+                               id="instansi_asal"
+                               name="instansi_asal"
+                               value="{{ old('instansi_asal') }}"
                                placeholder="Contoh: Universitas Hasanuddin / PT Karya Mandiri"
                                class="w-full px-4 py-3 rounded-xl bg-white border border-[#CBD5E1] text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#D11F2E] transition-all">
                     </div>

@@ -197,7 +197,7 @@ class SiswaAndSertifikatLifecycleTest extends TestCase
         ])->assertRedirect(route('admin.siswa.index'));
 
         $student = User::query()->where('email', 'hendra@studio.id')->firstOrFail();
-        $this->assertTrue(Hash::check('password123', $student->password));
+        $this->assertFalse(Hash::check('password123', $student->password));
 
         $akses = AksesKelas::query()->where('user_id', $student->id)->where('kelas_id', $kelas->id)->firstOrFail();
         $this->assertTrue($akses->isOffline());

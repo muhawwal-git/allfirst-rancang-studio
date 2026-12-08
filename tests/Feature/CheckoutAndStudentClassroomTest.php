@@ -86,7 +86,7 @@ class CheckoutAndStudentClassroomTest extends TestCase
 
     public function test_student_can_upload_payment_proof(): void
     {
-        Storage::fake('public');
+        Storage::fake('local');
 
         $user = User::factory()->student()->create();
         $kelas = Kelas::factory()->published()->create();
@@ -107,7 +107,7 @@ class CheckoutAndStudentClassroomTest extends TestCase
         $transaksi->refresh();
         $this->assertSame('menunggu_verifikasi', $transaksi->status_pembayaran);
         $this->assertNotNull($transaksi->bukti_pembayaran);
-        Storage::disk('public')->assertExists($transaksi->bukti_pembayaran);
+        Storage::disk('local')->assertExists($transaksi->bukti_pembayaran);
 
         // PDF format must be rejected (only JPG/PNG allowed)
         $pdfFile = UploadedFile::fake()->create('struk-transfer.pdf', 500, 'application/pdf');
@@ -273,10 +273,11 @@ class CheckoutAndStudentClassroomTest extends TestCase
         $response = $this->actingAs($user)->get(route('student.sertifikat.show', $sertifikat->nomor_sertifikat));
 
         $response->assertOk();
-        $response->assertSee('SERTIFIKAT KELULUSAN RESMI');
-        $response->assertSee($user->name);
+        $response->assertSee('template-sertifikat.jpg');
+        $response->assertSee('stempel-allfirst.png');
+        $response->assertSee('ttd-asrul.png');
+        $response->assertSee(strtoupper($user->name));
         $response->assertSee('ARS/2026/AUTOCAD-00042');
-        $response->assertSee('Ir. Allfirst Rancang, IAI');
     }
 
     public function test_public_can_verify_authentic_certificate_via_qr_hash(): void

@@ -107,7 +107,8 @@
                                         {{ $bank['nomor_rekening'] }}
                                     </span>
                                     <button type="button"
-                                            onclick="navigator.clipboard.writeText('{{ $bank['nomor_rekening'] }}'); alert('Nomor rekening disalin: {{ $bank['nomor_rekening'] }}');"
+                                            data-rekening="{{ $bank['nomor_rekening'] }}"
+                                            onclick="navigator.clipboard.writeText(this.dataset.rekening); alert('Nomor rekening disalin: ' + this.dataset.rekening);"
                                             class="px-3 py-1 text-xs font-semibold text-[#0F172A] bg-white border border-[#E2E8F0] rounded-lg hover:bg-slate-100 transition-colors shadow-sm">
                                         Salin
                                     </button>
@@ -144,7 +145,7 @@
                         <div class="space-y-3">
                             <span class="text-xs font-medium text-[#64748B] block">Bukti transfer yang telah Anda kirimkan:</span>
                             <div class="p-3 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl text-center">
-                                <a href="{{ asset('storage/' . $transaksi->bukti_pembayaran) }}" target="_blank" class="inline-block text-xs font-semibold text-[#D11F2E] hover:underline">
+                                <a href="{{ route('transaksi.bukti', $transaksi->nomor_invoice) }}" target="_blank" class="inline-block text-xs font-semibold text-[#D11F2E] hover:underline">
                                     Lihat Berkas Bukti Transfer Terunggah &nearr;
                                 </a>
                             </div>

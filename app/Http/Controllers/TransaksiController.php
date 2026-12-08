@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class TransaksiController extends Controller
 {
@@ -37,12 +38,17 @@ class TransaksiController extends Controller
         abort_unless($user->id === $transaksi->user_id, 403);
         abort_if($transaksi->status_pembayaran === 'berhasil', 400, 'Transaksi ini telah diverifikasi dan aktif.');
 
-        // Delete previous proof file if exists
-        if ($transaksi->bukti_pembayaran && Storage::disk('public')->exists($transaksi->bukti_pembayaran)) {
-            Storage::disk('public')->delete($transaksi->bukti_pembayaran);
+        // Delete previous proof file if exists on private or legacy public disk
+        if ($transaksi->bukti_pembayaran) {
+            if (Storage::disk('local')->exists($transaksi->bukti_pembayaran)) {
+                Storage::disk('local')->delete($transaksi->bukti_pembayaran);
+            }
+            if (Storage::disk('public')->exists($transaksi->bukti_pembayaran)) {
+                Storage::disk('public')->delete($transaksi->bukti_pembayaran);
+            }
         }
 
-        $path = $request->file('bukti_transfer')->store('bukti_transfer', 'public');
+        $path = $request->file('bukti_transfer')->store('bukti_transfer', 'local');
 
         $transaksi->update([
             'bukti_pembayaran' => $path,
@@ -51,5 +57,25 @@ class TransaksiController extends Controller
 
         return redirect()->route('transaksi.show', $transaksi->nomor_invoice)
             ->with('success', 'Bukti pembayaran berhasil diunggah! Admin Allfirst Studio akan segera memverifikasi transaksi Anda.');
+    }
+
+    public function bukti(Request $request, Transaksi $transaksi): BinaryFileResponse
+    {
+        $user = $request->user();
+        abort_unless($user->id === $transaksi->user_id || $user->isAdmin(), 403);
+        abort_unless((bool) $transaksi->bukti_pembayaran, 404);
+
+        if (Storage::disk('local')->exists($transaksi->bukti_pembayaran)) {
+            $disk = Storage::disk('local');
+        } elseif (Storage::disk('public')->exists($transaksi->bukti_pembayaran)) {
+            $disk = Storage::disk('public');
+        } else {
+            abort(404);
+        }
+
+        return response()->file($disk->path($transaksi->bukti_pembayaran), [
+            'Content-Disposition' => 'inline',
+            'Cache-Control' => 'private, max-age=3600',
+        ]);
     }
 }

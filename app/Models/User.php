@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'nomor_whatsapp', 'password', 'role', 'status_profesi', 'instansi_asal'])]
+#[Fillable(['name', 'email', 'nomor_whatsapp', 'password', 'status_profesi', 'instansi_asal'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements MustVerifyEmail
 {

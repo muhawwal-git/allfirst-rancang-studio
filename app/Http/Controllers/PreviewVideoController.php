@@ -14,7 +14,10 @@ class PreviewVideoController extends Controller
      */
     public function __invoke(Materi $materi): BinaryFileResponse
     {
-        abort_unless($materi->cuplikan_gratis, 403);
+        abort_unless(
+            $materi->cuplikan_gratis && $materi->modul?->kelas?->status_publikasi === 'published',
+            403
+        );
 
         $disk = Storage::disk('local');
         abort_unless($disk->exists($materi->path_video), 404);

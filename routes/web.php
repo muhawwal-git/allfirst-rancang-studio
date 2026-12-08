@@ -42,11 +42,11 @@ Route::middleware('guest')->group(function () {
     Route::get('/masuk', [LoginController::class, 'create'])->name('login');
     Route::post('/masuk', [LoginController::class, 'store'])->middleware('throttle:10,1')->name('login.store');
     Route::get('/daftar', [RegisterController::class, 'create'])->name('register');
-    Route::post('/daftar', [RegisterController::class, 'store'])->name('register.store');
+    Route::post('/daftar', [RegisterController::class, 'store'])->middleware('throttle:10,1')->name('register.store');
 
     // Forgot & Reset Password
     Route::get('/lupa-password', [ForgotPasswordController::class, 'create'])->name('password.request');
-    Route::post('/lupa-password', [ForgotPasswordController::class, 'store'])->name('password.email');
+    Route::post('/lupa-password', [ForgotPasswordController::class, 'store'])->middleware('throttle:6,1')->name('password.email');
     Route::get('/reset-password/{token}', [ResetPasswordController::class, 'create'])->name('password.reset');
     Route::post('/reset-password', [ResetPasswordController::class, 'store'])->name('password.update');
 });
@@ -71,6 +71,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/checkout/{kelas:slug}', [CheckoutController::class, 'create'])->name('checkout.create');
         Route::post('/checkout/{kelas:slug}', [CheckoutController::class, 'store'])->name('checkout.store');
         Route::get('/transaksi/{transaksi:nomor_invoice}', [TransaksiController::class, 'show'])->name('transaksi.show');
+        Route::get('/transaksi/{transaksi:nomor_invoice}/bukti', [TransaksiController::class, 'bukti'])->name('transaksi.bukti');
         Route::post('/transaksi/{transaksi:nomor_invoice}/upload-bukti', [TransaksiController::class, 'uploadBukti'])->name('transaksi.upload');
 
         // Student Dashboard & Classroom

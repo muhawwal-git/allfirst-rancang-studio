@@ -155,7 +155,7 @@ class AdminDashboardController extends Controller
             'promo_label_hemat' => ['required', 'string', 'max:50'],
             'promo_batas_waktu' => ['required', 'date'],
             'promo_cta_text' => ['required', 'string', 'max:60'],
-            'promo_cta_url' => ['required', 'string', 'max:255'],
+            'promo_cta_url' => ['required', 'string', 'max:255', 'regex:/^(\/|https?:\/\/)/i'],
             'promo_gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'hapus_promo_gambar' => ['nullable'],
         ]);

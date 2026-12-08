@@ -110,6 +110,9 @@ class ClassroomController extends Controller
     public function saveProgress(Request $request, Materi $materi): JsonResponse
     {
         $user = $request->user();
+        $kelas = $materi->modul?->kelas;
+        abort_unless($kelas && $user->hasActiveAccessTo($kelas), 403);
+
         $seconds = (int) $request->input('seconds', 0);
 
         ProgresMateri::updateOrCreate(
@@ -117,19 +120,20 @@ class ClassroomController extends Controller
             ['detik_terakhir_ditonton' => max(0, $seconds)]
         );
 
-        return response()->json(['status' => 'success', 'saved_seconds' => $seconds]);
+        return response()->json(['status' => 'success', 'saved_seconds' => max(0, $seconds)]);
     }
 
     public function markComplete(Request $request, Materi $materi): RedirectResponse|JsonResponse
     {
         $user = $request->user();
+        $kelas = $materi->modul?->kelas;
+        abort_unless($kelas && $user->hasActiveAccessTo($kelas), 403);
 
         ProgresMateri::updateOrCreate(
             ['user_id' => $user->id, 'materi_id' => $materi->id],
             ['sudah_selesai' => true]
         );
 
-        $kelas = $materi->modul->kelas;
         $totalMateris = $kelas->materis()->count();
         $completedCount = ProgresMateri::query()
             ->where('user_id', $user->id)

@@ -154,13 +154,17 @@ class AdminSiswaController extends Controller
                 'name' => $validated['name'],
                 'email' => $validated['email'],
                 'nomor_whatsapp' => $validated['nomor_whatsapp'],
-                'password' => 'password123',
-                'role' => 'student',
+                'password' => Str::random(16),
                 'status_profesi' => ($validated['status_profesi'] ?? null) ?: 'Peserta Studio',
                 'instansi_asal' => ($validated['instansi_asal'] ?? null) ?: 'Allfirst Rancang Studio Makassar',
             ]);
+            $user->role = 'student';
             $user->markEmailAsVerified();
         } else {
+            if ($user->isAdmin()) {
+                return back()->withErrors(['email' => 'Email tersebut terdaftar sebagai akun Admin dan tidak dapat diubah melalui form pendaftaran siswa.']);
+            }
+
             $user->update([
                 'name' => $validated['name'],
                 'nomor_whatsapp' => $validated['nomor_whatsapp'],

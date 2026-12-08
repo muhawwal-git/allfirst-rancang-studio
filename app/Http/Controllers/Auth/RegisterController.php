@@ -30,8 +30,9 @@ class RegisterController extends Controller
             'status_profesi' => $validated['status_profesi'],
             'instansi_asal' => filled($validated['instansi_asal'] ?? null) ? $validated['instansi_asal'] : null,
             'password' => $validated['password'],
-            'role' => 'student',
         ]);
+        $user->role = 'student';
+        $user->save();
 
         event(new Registered($user));
 

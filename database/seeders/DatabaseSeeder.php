@@ -40,11 +40,11 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Asrul (Admin Allfirst Studio)',
                 'nomor_whatsapp' => '6285190367139',
                 'password' => Hash::make('password123'),
-                'role' => 'admin',
                 'status_profesi' => 'Founder & Lead Instructor',
                 'instansi_asal' => 'Allfirst Rancang Studio Makassar',
             ]
         );
+        $admin->role = 'admin';
         $admin->markEmailAsVerified();
 
         $budi = User::query()->updateOrCreate(
