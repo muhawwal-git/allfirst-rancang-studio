@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sampel Presentasi PBL | Allfirst Rancang Studio</title>
+  <title>Presentasi PBL | Allfirst Rancang Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -48,8 +48,6 @@
 
     /* =========================================================================
        RICH ATMOSPHERIC ARCHITECTURAL BACKGROUND LAYER
-       Purpose: Parametric contour ribbons (CAD/BIM drafting curves adapted from Ref 3)
-       + Monumental geometric arcs & brand 'A' emblem (adapted from Ref 1 + Allfirst cert)
        ========================================================================= */
     .bg-atmosphere {
       position: fixed;
@@ -202,7 +200,6 @@
       transition: opacity 520ms var(--ease-out), transform 520ms var(--ease-out), visibility 0s linear 0s;
     }
 
-    /* Per-slide atmospheric SVG artwork layer */
     .slide-backdrop {
       position: absolute;
       inset: 0 -56px;
@@ -216,76 +213,101 @@
       display: block;
     }
 
-    /* Foreground content above slide backdrop */
     .slide-foreground {
       position: relative;
       z-index: 2;
       height: 100%;
     }
 
-    /* Shared Typography */
+    /* Shared Typography & Headers */
     .crimson-rule {
       width: 52px;
       height: 3.5px;
       background: linear-gradient(90deg, var(--crimson) 0%, #FB7185 100%);
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
     h1, h2, h3, p { margin: 0; }
 
     .slide-heading {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 2.85vw, 2.85rem);
+      font-size: clamp(1.85rem, 2.7vw, 2.7rem);
       font-weight: 700;
       line-height: 1.12;
       letter-spacing: -0.028em;
       color: var(--text-primary);
     }
     .slide-lead {
-      font-size: clamp(0.95rem, 1.1vw, 1.12rem);
-      line-height: 1.55;
+      font-size: clamp(0.92rem, 1.05vw, 1.08rem);
+      line-height: 1.5;
       color: var(--text-secondary);
-      margin-top: 14px;
+      margin-top: 10px;
+    }
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 28px;
+    }
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crimson-bright);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .header-chip {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: rgba(13, 25, 48, 0.7);
+      white-space: nowrap;
     }
 
     /* =========================================================================
-       SLIDE 01: EDITORIAL SPLIT COVER (Ref 3 Luminous Rings & Ribbons + Real Assets)
+       SLIDE 01: COVER
        ========================================================================= */
     .cover-grid {
       display: grid;
-      grid-template-columns: 42% 55%;
+      grid-template-columns: 44% 53%;
       gap: 3%;
       align-items: center;
       height: 100%;
-      padding: 28px 20px;
+      padding: 24px 20px;
     }
 
     .cover-title {
       font-family: var(--font-display);
-      font-size: clamp(2.5rem, 3.7vw, 4rem);
+      font-size: clamp(2.15rem, 3.2vw, 3.35rem);
       font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.032em;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
       color: var(--text-primary);
     }
     .cover-title-sub {
       display: block;
       margin-top: 10px;
-      font-size: clamp(1.35rem, 1.85vw, 1.95rem);
+      font-size: clamp(1.15rem, 1.5vw, 1.55rem);
       font-weight: 500;
       color: #93C5FD;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
     }
     .cover-desc {
-      margin-top: 22px;
-      font-size: clamp(0.96rem, 1.1vw, 1.1rem);
-      line-height: 1.62;
+      margin-top: 18px;
+      font-size: clamp(0.95rem, 1.05vw, 1.06rem);
+      line-height: 1.6;
       color: var(--text-secondary);
-      max-width: 46ch;
+      max-width: 48ch;
     }
 
     .cover-meta {
-      margin-top: 38px;
-      padding-top: 22px;
+      margin-top: 32px;
+      padding-top: 20px;
       border-top: 1px solid var(--hairline);
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -294,14 +316,14 @@
     .meta-item span {
       display: block;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-muted);
       margin-bottom: 4px;
     }
     .meta-item strong {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--text-primary);
     }
@@ -311,21 +333,24 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      padding-bottom: 28px;
+      padding-bottom: 30px;
     }
 
     .browser-frame {
-      width: 92%;
+      width: 100%;
       border-radius: 14px;
       border: 1px solid rgba(147, 197, 253, 0.28);
       background: #0B152B;
       overflow: hidden;
       box-shadow:
-        0 30px 80px rgba(0, 0, 0, 0.65),
-        0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+        0 26px 70px rgba(0, 0, 0, 0.62),
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    }
+    .cover-visual .browser-frame {
+      width: 92%;
     }
     .browser-chrome {
-      height: 36px;
+      height: 34px;
       padding: 0 14px;
       display: flex;
       align-items: center;
@@ -335,7 +360,7 @@
     }
     .browser-dots {
       display: flex;
-      gap: 7px;
+      gap: 6px;
     }
     .browser-dots i {
       width: 8px;
@@ -344,10 +369,17 @@
       background: rgba(147, 197, 253, 0.35);
       display: block;
     }
+    .browser-dots i:first-child { background: rgba(244, 63, 94, 0.7); }
+    .browser-dots i:nth-child(2) { background: rgba(245, 158, 11, 0.7); }
+    .browser-dots i:nth-child(3) { background: rgba(16, 185, 129, 0.7); }
     .browser-url {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 75%;
     }
     .zoom-trigger {
       appearance: none;
@@ -363,7 +395,7 @@
     .browser-frame img {
       width: 100%;
       height: auto;
-      aspect-ratio: 16 / 9.2;
+      aspect-ratio: 16 / 9.4;
       object-fit: cover;
       object-position: top center;
       display: block;
@@ -373,12 +405,12 @@
       position: absolute;
       left: 0;
       bottom: 0;
-      width: 44%;
+      width: 45%;
       border-radius: 10px;
-      border: 1px solid rgba(248, 250, 252, 0.3);
-      background: #FFFFFF;
+      border: 1px solid rgba(147, 197, 253, 0.36);
+      background: #0B152B;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
       transition: transform 280ms var(--ease-out);
     }
     .cert-inset:hover {
@@ -387,8 +419,9 @@
     .cert-inset img {
       width: 100%;
       height: auto;
-      aspect-ratio: 1.414 / 1;
+      aspect-ratio: 16 / 9.6;
       object-fit: cover;
+      object-position: top center;
       display: block;
     }
     .cert-inset-cap {
@@ -402,12 +435,125 @@
       border-top: 1px solid var(--hairline);
     }
     .cert-inset-cap b {
-      color: var(--emerald);
+      color: var(--ice);
       font-weight: 600;
     }
 
     /* =========================================================================
-       SLIDE 02: PROBLEM CALLOUT DIAGRAM (Ref 3 Left Wave Rail + Ref 1 Crimson Spotlight)
+       SLIDE 02: TIM PENGEMBANG (4 KARTU SEJAJAR - TANPA BADGE PERAN)
+       ========================================================================= */
+    .padded-layout {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      padding: 36px 20px 30px;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+      margin: auto 0;
+    }
+    .team-card {
+      position: relative;
+      border-radius: 16px;
+      border: 1px solid var(--hairline);
+      background: linear-gradient(170deg, rgba(16, 30, 58, 0.85) 0%, rgba(7, 14, 30, 0.92) 100%);
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: space-between;
+      min-height: 360px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 460ms var(--ease-out), transform 460ms var(--ease-out);
+      transition-delay: calc(var(--i) * 80ms);
+    }
+    .slide.is-active .team-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .team-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--sapphire) 100%);
+    }
+    .team-idx {
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+    .team-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 2px solid rgba(147, 197, 253, 0.35);
+      background: radial-gradient(circle at 30% 30%, rgba(37, 99, 235, 0.28), rgba(15, 29, 58, 0.95));
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--text-primary);
+      box-shadow: 0 0 26px rgba(37, 99, 235, 0.22);
+      margin: 10px 0 14px;
+    }
+    .team-card:nth-child(odd) .team-avatar {
+      border-color: rgba(244, 63, 94, 0.48);
+      background: radial-gradient(circle at 30% 30%, rgba(209, 31, 46, 0.28), rgba(15, 29, 58, 0.95));
+      box-shadow: 0 0 26px rgba(209, 31, 46, 0.22);
+    }
+    .team-name {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-primary);
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .team-nim {
+      margin-top: 16px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline-strong);
+      background: rgba(5, 11, 24, 0.72);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: #93C5FD;
+      letter-spacing: 0.04em;
+    }
+    .slide-footnote {
+      border-top: 1px solid var(--hairline);
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .slide-footnote strong {
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       SLIDE 03: PROBLEM CALLOUT DIAGRAM
        ========================================================================= */
     .problem-layout {
       display: grid;
@@ -418,7 +564,7 @@
     }
     .split-rail-left {
       position: relative;
-      padding: 44px 36px 44px 20px;
+      padding: 40px 34px 36px 20px;
       border-right: 1px solid var(--hairline);
       background: linear-gradient(180deg, rgba(13, 27, 56, 0.38) 0%, rgba(5, 11, 24, 0.55) 100%);
       display: flex;
@@ -428,7 +574,7 @@
     }
     .left-chapter-list {
       list-style: none;
-      margin: 28px 0 0;
+      margin: 24px 0 0;
       padding: 0;
       border-top: 1px solid var(--hairline);
     }
@@ -436,7 +582,7 @@
       display: flex;
       align-items: baseline;
       gap: 12px;
-      padding: 13px 0;
+      padding: 12px 0;
       border-bottom: 1px solid var(--hairline);
       font-size: 13.5px;
       color: var(--text-muted);
@@ -468,7 +614,7 @@
       display: grid;
       grid-template-columns: 56% 44%;
       align-items: center;
-      padding: 32px 24px 32px 44px;
+      padding: 28px 24px 28px 40px;
     }
 
     .callout-stack {
@@ -476,11 +622,11 @@
       z-index: 2;
       display: flex;
       flex-direction: column;
-      gap: 26px;
+      gap: 22px;
     }
     .callout-item {
       position: relative;
-      padding-right: 40px;
+      padding-right: 34px;
       opacity: 0;
       transform: translateY(14px);
       transition: opacity 460ms var(--ease-out), transform 460ms var(--ease-out);
@@ -504,7 +650,7 @@
     }
     .callout-item h3 {
       font-family: var(--font-display);
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 600;
       color: var(--text-primary);
       letter-spacing: -0.015em;
@@ -517,14 +663,13 @@
       background: linear-gradient(90deg, rgba(244, 63, 94, 0.72) 0%, rgba(191, 219, 254, 0.16) 100%);
     }
     .callout-item p {
-      font-size: 14.5px;
-      line-height: 1.5;
+      font-size: 14px;
+      line-height: 1.48;
       color: var(--text-secondary);
       padding-left: 28px;
-      max-width: 42ch;
+      max-width: 44ch;
     }
 
-    /* Dramatic Ref-1 Crimson Spotlight + Concentric Radar Rings behind Focal Panel */
     .friction-stage {
       position: relative;
       display: grid;
@@ -533,24 +678,24 @@
     }
     .friction-spotlight {
       position: absolute;
-      width: 520px;
-      height: 520px;
+      width: 500px;
+      height: 500px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(209, 31, 46, 0.56) 0%, rgba(209, 31, 46, 0.22) 38%, rgba(37, 99, 235, 0.06) 62%, rgba(5, 11, 24, 0) 74%);
       pointer-events: none;
     }
     .friction-ring {
       position: absolute;
-      width: 410px;
-      height: 410px;
+      width: 390px;
+      height: 390px;
       border-radius: 50%;
       border: 1px solid rgba(244, 63, 94, 0.22);
       pointer-events: none;
     }
     .friction-ring-outer {
       position: absolute;
-      width: 510px;
-      height: 510px;
+      width: 480px;
+      height: 480px;
       border-radius: 50%;
       border: 1px dashed rgba(244, 63, 94, 0.14);
       pointer-events: none;
@@ -559,11 +704,11 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 320px;
+      max-width: 325px;
       border-radius: 18px;
       border: 1px solid rgba(244, 63, 94, 0.45);
       background: linear-gradient(160deg, rgba(16, 24, 44, 0.94) 0%, rgba(8, 13, 26, 0.96) 100%);
-      padding: 22px;
+      padding: 20px;
       box-shadow:
         0 28px 70px rgba(0, 0, 0, 0.7),
         0 0 40px rgba(209, 31, 46, 0.18);
@@ -572,7 +717,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 14px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--hairline);
       font-family: var(--font-mono);
       font-size: 11px;
@@ -583,13 +728,13 @@
       font-weight: 600;
     }
     .friction-rows {
-      margin-top: 16px;
+      margin-top: 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
     .friction-row {
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(244, 63, 94, 0.16);
@@ -597,9 +742,9 @@
     .friction-row small {
       display: block;
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--crimson-bright);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .friction-row strong {
       display: block;
@@ -609,20 +754,80 @@
     }
     .friction-row span {
       display: block;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-secondary);
       margin-top: 2px;
     }
 
     /* =========================================================================
-       SLIDE 03 (FULL DECK 04): ALTERNATING 6-STEP HORIZONTAL TIMELINE
+       SLIDE 04: EMPAT PILAR SOLUSI DIGITAL (2x2 GRID)
+       ========================================================================= */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin: auto 0;
+    }
+    .pillar-card {
+      position: relative;
+      border-radius: 16px;
+      border: 1px solid var(--hairline);
+      background: linear-gradient(155deg, rgba(15, 29, 58, 0.85) 0%, rgba(7, 14, 30, 0.92) 100%);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+    }
+    .pillar-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 4px;
+      background: var(--sapphire);
+    }
+    .pillar-card.is-crimson::before {
+      background: var(--crimson);
+    }
+    .pillar-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--ice);
+      font-weight: 600;
+    }
+    .pillar-card.is-crimson .pillar-tag {
+      color: var(--crimson-bright);
+    }
+    .pillar-card h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .pillar-list {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      line-height: 1.48;
+    }
+
+    /* =========================================================================
+       SLIDE 05: TIMELINE 6 LANGKAH INTERAKTIF
        ========================================================================= */
     .timeline-layout {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       height: 100%;
-      padding: 40px 20px 34px;
+      padding: 36px 20px 30px;
     }
     .timeline-header {
       display: flex;
@@ -636,7 +841,6 @@
       color: var(--text-muted);
       text-align: right;
     }
-
     .timeline-arena {
       position: relative;
       flex: 1;
@@ -644,8 +848,6 @@
       align-items: center;
       margin: 12px 0;
     }
-
-    /* Luminous Horizon Glow along the Timeline Axis */
     .timeline-horizon-glow {
       position: absolute;
       left: 6%;
@@ -657,7 +859,6 @@
       filter: blur(36px);
       pointer-events: none;
     }
-
     .timeline-rail {
       position: absolute;
       left: 8.333%;
@@ -677,7 +878,6 @@
       box-shadow: 0 0 14px rgba(59, 130, 246, 0.45);
       transition: width 700ms var(--ease-out);
     }
-
     .timeline-nodes {
       position: relative;
       z-index: 2;
@@ -685,9 +885,8 @@
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       align-items: center;
-      height: 360px;
+      height: 350px;
     }
-
     .t-step {
       position: relative;
       height: 100%;
@@ -696,7 +895,6 @@
       align-items: center;
       justify-content: center;
     }
-
     .step-node-btn {
       position: relative;
       z-index: 3;
@@ -735,22 +933,17 @@
       color: #03150E;
       box-shadow: 0 0 28px rgba(16, 185, 129, 0.6);
     }
-
     .t-stem {
       position: absolute;
       left: 50%;
       width: 1px;
-      height: 46px;
+      height: 44px;
       background: rgba(191, 219, 254, 0.25);
       transform: translateX(-50%);
       transition: background-color 260ms ease;
     }
-    .t-step.is-current .t-stem {
-      background: var(--crimson-bright);
-    }
-    .t-step.is-final.is-current .t-stem {
-      background: var(--emerald);
-    }
+    .t-step.is-current .t-stem { background: var(--crimson-bright); }
+    .t-step.is-final.is-current .t-stem { background: var(--emerald); }
 
     .t-content {
       position: absolute;
@@ -763,35 +956,32 @@
     .t-step.is-reached .t-content { opacity: 0.9; }
     .t-step.is-current .t-content { opacity: 1; }
     .t-step.pos-top .t-stem { bottom: calc(50% + 24px); }
-    .t-step.pos-top .t-content { bottom: calc(50% + 78px); }
+    .t-step.pos-top .t-content { bottom: calc(50% + 74px); }
     .t-step.pos-bottom .t-stem { top: calc(50% + 24px); }
-    .t-step.pos-bottom .t-content { top: calc(50% + 78px); }
+    .t-step.pos-bottom .t-content { top: calc(50% + 74px); }
 
     .t-content h3 {
       font-family: var(--font-display);
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--text-primary);
       margin-bottom: 6px;
     }
-    .t-step.is-final .t-content h3 {
-      color: var(--emerald);
-    }
+    .t-step.is-final .t-content h3 { color: var(--emerald); }
     .t-content p {
-      font-size: 13px;
-      line-height: 1.5;
+      font-size: 12.5px;
+      line-height: 1.48;
       color: var(--text-secondary);
       max-width: 24ch;
       margin: 0 auto;
     }
-
     .timeline-footer-note {
       border-top: 1px solid var(--hairline);
-      padding-top: 16px;
+      padding-top: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-muted);
     }
     .timeline-footer-note strong {
@@ -800,7 +990,257 @@
     }
 
     /* =========================================================================
-       BOTTOM CHAPTER NAVIGATION BAR (Adapted from Ref 3)
+       SLIDE 06: TEKNOLOGI & ARSITEKTUR SISTEM (TANPA BAGIAN KEAMANAN)
+       ========================================================================= */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 48% 49%;
+      gap: 3%;
+      margin: auto 0;
+      align-items: stretch;
+    }
+    .arch-panel {
+      border-radius: 16px;
+      border: 1px solid var(--hairline);
+      background: linear-gradient(160deg, rgba(15, 29, 58, 0.86) 0%, rgba(7, 14, 30, 0.94) 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .arch-panel-head {
+      padding: 14px 20px;
+      background: rgba(13, 27, 56, 0.9);
+      border-bottom: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ice);
+    }
+    .arch-panel.is-crimson .arch-panel-head {
+      color: var(--crimson-bright);
+    }
+    .arch-panel-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      justify-content: center;
+    }
+    .tech-row {
+      padding: 13px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: rgba(5, 11, 24, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .tech-row small {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: var(--crimson-bright);
+      text-transform: uppercase;
+    }
+    .tech-row strong {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      color: var(--text-primary);
+    }
+    .tech-row span {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+    .portal-card {
+      position: relative;
+      padding: 16px 18px 16px 22px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: rgba(5, 11, 24, 0.6);
+    }
+    .portal-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      border-radius: 10px 0 0 10px;
+      background: var(--sapphire);
+    }
+    .portal-card.is-crimson::before { background: var(--crimson); }
+    .portal-card h3 {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+    .portal-card p {
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       SLIDES 07, 08, 09: SHOWCASE SCREENSHOTS (2 KOLOM & 3 KOLOM + ZOOM)
+       ========================================================================= */
+    .showcase-2col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin: auto 0;
+      align-items: start;
+    }
+    .showcase-3col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin: auto 0;
+      align-items: start;
+    }
+    .showcase-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .showcase-card .browser-frame img {
+      aspect-ratio: 16 / 10;
+    }
+    .showcase-caption {
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: rgba(13, 25, 48, 0.72);
+    }
+    .showcase-caption-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .showcase-caption-head h3 {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .showcase-caption-head span {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ice);
+    }
+    .showcase-caption p {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       SLIDE 10: KESIMPULAN & PENUTUP (TANPA TESTING/UAT)
+       ========================================================================= */
+    .closing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 14px;
+    }
+    .closing-card {
+      border-radius: 14px;
+      border: 1px solid var(--hairline);
+      background: linear-gradient(165deg, rgba(15, 29, 58, 0.85) 0%, rgba(7, 14, 30, 0.92) 100%);
+      padding: 20px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .closing-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      background: var(--sapphire);
+    }
+    .closing-card:nth-child(2)::before { background: var(--crimson); }
+    .closing-card span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--crimson-bright);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .closing-card h3 {
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .closing-card p {
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--text-secondary);
+    }
+    .closing-hero {
+      position: relative;
+      margin-top: 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(244, 63, 94, 0.36);
+      background: linear-gradient(120deg, rgba(13, 27, 56, 0.95) 0%, rgba(8, 15, 34, 0.96) 65%, rgba(209, 31, 46, 0.16) 100%);
+      padding: 26px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .closing-hero-text h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 2.2vw, 2.2rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .closing-hero-text p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+    .closing-hero-text small {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--crimson-bright);
+      letter-spacing: 0.04em;
+    }
+    .closing-logo-box {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .closing-logo-box img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+    .closing-logo-box span {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.2;
+    }
+
+    /* =========================================================================
+       BOTTOM CHAPTER NAVIGATION BAR
        ========================================================================= */
     .chapter-bar {
       display: grid;
@@ -826,12 +1266,8 @@
       transition: background-color 180ms ease;
     }
     .chapter-btn:last-child { border-right: 0; }
-    .chapter-btn:not(:disabled):hover {
+    .chapter-btn:hover {
       background: rgba(59, 130, 246, 0.08);
-    }
-    .chapter-btn:disabled {
-      cursor: not-allowed;
-      opacity: 0.45;
     }
     .chapter-btn::before {
       content: "";
@@ -874,7 +1310,7 @@
       position: fixed;
       right: 56px;
       bottom: 88px;
-      width: min(460px, calc(100vw - 112px));
+      width: min(480px, calc(100vw - 112px));
       background: #0D182F;
       border: 1px solid var(--hairline-strong);
       border-radius: 10px;
@@ -948,7 +1384,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .slide, .callout-item, .timeline-beam, .chapter-btn::before, .cert-inset, .step-node-btn {
+      .slide, .callout-item, .team-card, .timeline-beam, .chapter-btn::before, .cert-inset, .step-node-btn {
         transition: none !important;
       }
     }
@@ -956,14 +1392,18 @@
     @media (max-width: 960px) {
       .top-bar, .stage, .chapter-bar { padding-left: 20px; padding-right: 20px; }
       .slide { inset: 0 20px; overflow-y: auto; justify-content: flex-start; padding: 20px 0; }
-      .cover-grid, .problem-layout, .problem-canvas { grid-template-columns: 1fr; gap: 24px; }
+      .cover-grid, .problem-layout, .problem-canvas, .team-grid, .pillars-grid, .arch-grid, .showcase-2col, .showcase-3col, .closing-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
       .split-rail-left { border-right: 0; border-bottom: 1px solid var(--hairline); padding: 16px 0; }
+      .closing-hero { flex-direction: column; align-items: flex-start; }
       .chapter-bar { grid-template-columns: repeat(3, 1fr); }
     }
   </style>
 </head>
 <body>
-  <!-- Global Luminous Parametric Contour Ribbons (Ref 3 Atmosphere Adapted to Allfirst CAD Identity) -->
+  <!-- Global Luminous Parametric Contour Ribbons -->
   <div class="bg-atmosphere" aria-hidden="true">
     <svg class="bg-svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -989,11 +1429,8 @@
         </filter>
       </defs>
 
-      <!-- Sweeping Silk-Like Parametric Contour Ribbon (Bottom-Left to Top-Right, Inspired by Ref 3) -->
       <path d="M-120 980 C 260 720, 520 1050, 960 760 C 1340 510, 1580 760, 2040 420 L 2040 540 C 1580 860, 1340 620, 960 860 C 520 1130, 260 820, -120 1060 Z"
             fill="url(#ribbonFill)" filter="url(#softGlow)"/>
-
-      <!-- Layered Crisp Parametric Drafting Curves -->
       <path d="M-120 940 C 240 690, 540 1010, 980 710 C 1360 450, 1600 690, 2040 360"
             stroke="url(#ribbonBlue)" stroke-width="2.2"/>
       <path d="M-120 965 C 250 715, 535 1030, 975 735 C 1355 480, 1595 720, 2040 392"
@@ -1002,8 +1439,6 @@
             stroke="url(#ribbonCrimson)" stroke-width="1.6"/>
       <path d="M-120 1016 C 270 766, 525 1070, 965 786 C 1345 540, 1585 780, 2040 458"
             stroke="url(#ribbonBlue)" stroke-width="0.9" stroke-opacity="0.5"/>
-
-      <!-- Upper-Left Secondary Architectural Sweep -->
       <path d="M-80 180 C 280 280, 620 40, 1080 150 C 1480 245, 1740 70, 2020 140"
             stroke="url(#ribbonBlue)" stroke-width="1.2" stroke-opacity="0.55"/>
       <path d="M-80 202 C 290 302, 625 65, 1085 174 C 1485 268, 1745 94, 2020 165"
@@ -1021,7 +1456,7 @@
           <img src="assets/logo-ars.png" alt="Logo Allfirst Rancang Studio" width="22" height="22">
         </div>
         <span class="brand-name">Allfirst Rancang Studio</span>
-        <span class="sample-tag">SAMPEL TAHAP 1 (REVISI VISUAL)</span>
+        <span class="sample-tag">PRESENTASI PBL · 2026</span>
       </div>
 
       <div class="top-controls">
@@ -1029,18 +1464,17 @@
         <button type="button" class="icon-btn" id="btn-next" aria-label="Slide berikutnya">Next</button>
         <button type="button" class="icon-btn" id="btn-notes" aria-expanded="false">Catatan [N]</button>
         <button type="button" class="icon-btn" id="btn-fs">Layar Penuh [F]</button>
-        <span class="slide-counter" id="slide-counter" aria-live="polite">01 / 03</span>
+        <span class="slide-counter" id="slide-counter" aria-live="polite">01 / 10</span>
       </div>
     </header>
 
     <!-- Main Slide Stage -->
     <main class="stage" aria-label="Slide presentasi PBL">
       <!-- =================================================================
-           SLIDE 01: COVER (Luminous Architectural Rings + Monumental 'A' Emblem + Real Assets)
+           SLIDE 01: COVER UTAMA
            ================================================================= -->
       <section class="slide is-active" data-slide="0" data-chapter="0"
-               data-notes="Perkenalkan judul proyek PBL, identitas tim, dan mitra nyata Allfirst Rancang Studio Makassar. Klik preview web atau sertifikat di kanan untuk memperbesar saat presentasi.">
-        <!-- Slide 01 Unique Architectural Geometry Backdrop (Ref 3 Concentric Arcs + Ref 1 Brand Watermark) -->
+               data-notes="Selamat pagi/siang Bapak/Ibu penguji. Kami dari Prodi Teknik Komputer dan Jaringan Politeknik Negeri Ujung Pandang mempresentasikan proyek PBL berjudul Digitalisasi Layanan Pelatihan Arsitektur Berbasis Web pada mitra Allfirst Rancang Studio.">
         <div class="slide-backdrop" aria-hidden="true">
           <svg viewBox="0 0 1920 940" preserveAspectRatio="xMidYMid slice" fill="none">
             <defs>
@@ -1056,11 +1490,9 @@
               </linearGradient>
             </defs>
             <rect width="1920" height="940" fill="url(#coverOrb)"/>
-            <!-- Concentric Architectural Compass Rings (Ref 3 Investo Cover Vibe) -->
             <circle cx="1180" cy="470" r="460" stroke="rgba(147,197,253,0.11)" stroke-width="1"/>
             <circle cx="1180" cy="470" r="350" stroke="rgba(147,197,253,0.15)" stroke-width="1.2" stroke-dasharray="6 10"/>
             <circle cx="1180" cy="470" r="240" stroke="rgba(209,31,46,0.16)" stroke-width="1"/>
-            <!-- Monumental Subtle Allfirst 'A' Architectural Triangle Watermark (Ref 1 + Studio Certificate Identity) -->
             <path d="M 790 820 L 1060 110 L 1320 820" stroke="url(#emblemStroke)" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
             <path d="M 885 610 L 1225 495" stroke="url(#emblemStroke)" stroke-width="18" stroke-linecap="round"/>
           </svg>
@@ -1071,28 +1503,28 @@
             <div class="crimson-rule" aria-hidden="true"></div>
             <h1 class="cover-title">
               Allfirst Rancang Studio
-              <span class="cover-title-sub">Platform LMS &amp; Otomasi Sertifikasi</span>
+              <span class="cover-title-sub">Digitalisasi Layanan Pelatihan Arsitektur Berbasis Web</span>
             </h1>
             <p class="cover-desc">
-              Pengembangan sistem pembelajaran mandiri berbasis web untuk pelatihan software arsitektur dan enjiniring: AutoCAD, SketchUp, Revit, dan Enscape.
+              Integrasi pendaftaran kelas online dan offline, pembelajaran interaktif, serta pengelolaan operasional studio dalam satu platform web terpadu.
             </p>
 
             <div class="cover-meta">
               <div class="meta-item">
-                <span>Penyusun</span>
-                <strong>[Nama Mahasiswa]</strong>
-              </div>
-              <div class="meta-item">
-                <span>Nomor Induk</span>
-                <strong>[NIM Mahasiswa]</strong>
+                <span>Kampus</span>
+                <strong>Politeknik Negeri Ujung Pandang</strong>
               </div>
               <div class="meta-item">
                 <span>Program Studi</span>
-                <strong>[Prodi / Kampus]</strong>
+                <strong>Teknik Komputer &amp; Jaringan</strong>
               </div>
               <div class="meta-item">
-                <span>Dosen Pembimbing</span>
-                <strong>[Nama Dosen Pembimbing]</strong>
+                <span>Mitra Industri</span>
+                <strong>Allfirst Rancang Studio (Makassar)</strong>
+              </div>
+              <div class="meta-item">
+                <span>Program</span>
+                <strong>Project-Based Learning 2026</strong>
               </div>
             </div>
           </div>
@@ -1101,18 +1533,18 @@
             <div class="browser-frame">
               <div class="browser-chrome">
                 <div class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-                <span class="browser-url">allfirst.id/kelas-online</span>
+                <span class="browser-url">allfirst.id — Portal Utama</span>
               </div>
-              <button type="button" class="zoom-trigger" data-zoom-src="assets/01-beranda.jpg" data-zoom-title="Tampilan Katalog Kelas Online Allfirst Rancang Studio" aria-label="Perbesar tampilan Katalog Kelas Online">
-                <img src="assets/01-beranda.jpg" alt="Tampilan Katalog Kelas Online Allfirst Rancang Studio" width="1280" height="736" fetchpriority="high">
+              <button type="button" class="zoom-trigger" data-zoom-src="assets/01-beranda.png" data-zoom-title="Tampilan Halaman Beranda Allfirst Rancang Studio" aria-label="Perbesar tampilan Beranda Studio">
+                <img src="assets/01-beranda.png" alt="Tampilan Halaman Beranda Allfirst Rancang Studio" width="1440" height="900" fetchpriority="high">
               </button>
             </div>
 
             <div class="cert-inset">
-              <button type="button" class="zoom-trigger" data-zoom-src="assets/07-sertifikat-resmi.png" data-zoom-title="Pratinjau Sertifikat Resmi Studio (Template + Stempel + TTD)" aria-label="Perbesar pratinjau sertifikat resmi">
-                <img src="assets/07-sertifikat-resmi.png" alt="Pratinjau Sertifikat Resmi Allfirst Rancang Studio" width="1024" height="724">
+              <button type="button" class="zoom-trigger" data-zoom-src="assets/02-katalog.png" data-zoom-title="Tampilan Katalog Kelas Online Allfirst Rancang Studio" aria-label="Perbesar pratinjau katalog kelas online">
+                <img src="assets/02-katalog.png" alt="Pratinjau Katalog Kelas Online" width="1440" height="900">
                 <div class="cert-inset-cap">
-                  <span>Sertifikat Otomatis A4</span>
+                  <span>Katalog Kelas Online</span>
                   <b>Klik Zoom</b>
                 </div>
               </button>
@@ -1122,10 +1554,62 @@
       </section>
 
       <!-- =================================================================
-           SLIDE 02: MASALAH MITRA (Ref 3 Wave Rail + Ref 1 Crimson Spotlight & Radar)
+           SLIDE 02: TIM PENGEMBANG (TANPA BADGE PERAN)
            ================================================================= -->
-      <section class="slide" data-slide="1" data-chapter="1"
-               data-notes="Jelaskan 4 kendala nyata operasional studio sebelum platform web dibangun: bukti bayar di chat, video terpisah, tanpa quiz kelulusan, serta edit sertifikat satu per satu di CorelDRAW.">
+      <section class="slide" data-slide="1" data-chapter="0"
+               data-notes="Berikut adalah anggota tim pengembang kami dari Program Studi Teknik Komputer dan Jaringan Politeknik Negeri Ujung Pandang.">
+        <div class="slide-foreground padded-layout">
+          <div class="section-header-row">
+            <div>
+              <span class="section-kicker">01 · IDENTITAS KELOMPOK</span>
+              <h2 class="slide-heading">Tim Pengembang</h2>
+              <p class="slide-lead">Program Studi Teknik Komputer &amp; Jaringan — Politeknik Negeri Ujung Pandang</p>
+            </div>
+            <div class="header-chip">4 Anggota Kelompok</div>
+          </div>
+
+          <div class="team-grid">
+            <article class="team-card" style="--i: 0">
+              <span class="team-idx">ANGGOTA · 01</span>
+              <div class="team-avatar">AU</div>
+              <h3 class="team-name">Asvina Unayah</h3>
+              <div class="team-nim">NIM. 471 25 023</div>
+            </article>
+
+            <article class="team-card" style="--i: 1">
+              <span class="team-idx">ANGGOTA · 02</span>
+              <div class="team-avatar">MA</div>
+              <h3 class="team-name">Muhammad Awwalul Ramadhan</h3>
+              <div class="team-nim">NIM. 471 25 066</div>
+            </article>
+
+            <article class="team-card" style="--i: 2">
+              <span class="team-idx">ANGGOTA · 03</span>
+              <div class="team-avatar">MF</div>
+              <h3 class="team-name">Muh Faridz Rayhan Munier</h3>
+              <div class="team-nim">NIM. 471 25 060</div>
+            </article>
+
+            <article class="team-card" style="--i: 3">
+              <span class="team-idx">ANGGOTA · 04</span>
+              <div class="team-avatar">MR</div>
+              <h3 class="team-name">Muh. Rafay Ali Humam</h3>
+              <div class="team-nim">NIM. 471 25 096</div>
+            </article>
+          </div>
+
+          <div class="slide-footnote">
+            <span><strong>Politeknik Negeri Ujung Pandang</strong> · Jurusan Teknik Elektro · Teknik Komputer &amp; Jaringan</span>
+            <span>Allfirst Rancang Studio</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 03: PROFIL MITRA & AKAR MASALAH (DIGITALISASI UMUM)
+           ================================================================= -->
+      <section class="slide" data-slide="2" data-chapter="1"
+               data-notes="Jelaskan profil mitra Allfirst Rancang Studio Makassar yang dipimpin oleh Ir. Muhammad Asrul, ST., MOS, serta 4 kendala layanan sebelum sistem web terpadu dibangun.">
         <div class="slide-backdrop" aria-hidden="true">
           <svg viewBox="0 0 1920 940" preserveAspectRatio="xMidYMid slice" fill="none">
             <defs>
@@ -1135,7 +1619,6 @@
                 <stop offset="100%" stop-color="#050B18" stop-opacity="0"/>
               </linearGradient>
             </defs>
-            <!-- Flowing Luminous Ribbon inside Left Rail (Directly Inspired by Ref 3 'The Problem') -->
             <path d="M -40 760 C 120 620, 260 810, 460 660 C 580 570, 620 640, 740 590" stroke="url(#probWave)" stroke-width="3"/>
             <path d="M -40 785 C 125 645, 265 835, 465 685 C 585 595, 625 665, 745 615" stroke="url(#probWave)" stroke-width="1.6" stroke-opacity="0.7"/>
             <path d="M -40 810 C 130 670, 270 860, 470 710 C 590 620, 630 690, 750 640" stroke="url(#probWave)" stroke-width="1" stroke-opacity="0.45"/>
@@ -1146,20 +1629,20 @@
           <aside class="split-rail-left">
             <div>
               <div class="crimson-rule" aria-hidden="true"></div>
-              <h2 class="slide-heading">Akar Masalah Mitra</h2>
+              <h2 class="slide-heading">Profil Mitra &amp; Masalah</h2>
               <p class="slide-lead">
-                Empat hambatan utama pada alur pelatihan manual sebelum sistem web diterapkan.
+                Empat hambatan layanan pelatihan sebelum sistem web terpadu diterapkan di studio.
               </p>
 
               <ol class="left-chapter-list">
-                <li class="is-current"><span>01</span> Kendala Operasional</li>
-                <li><span>02</span> Solusi Terpadu (Tahap 2)</li>
+                <li class="is-current"><span>01</span> Masalah Lapangan</li>
+                <li><span>02</span> Empat Pilar Solusi</li>
               </ol>
             </div>
 
             <div class="partner-footnote">
               <strong>Allfirst Rancang Studio, Makassar</strong>
-              Mitra pelatihan CAD &amp; BIM dipimpin Ir. Muhammad Asrul, ST., MOS.
+              Lembaga pelatihan software arsitektur (AutoCAD, SketchUp, Revit, Enscape, RAB) pimpinan Ir. Muhammad Asrul, ST., MOS.
             </div>
           </aside>
 
@@ -1171,34 +1654,34 @@
                   <h3>Pendaftaran &amp; Pembayaran di Chat</h3>
                   <span class="callout-leader" aria-hidden="true"></span>
                 </div>
-                <p>Bukti transfer dan data peserta tersebar di WhatsApp, sehingga verifikasi lambat dan rawan terlewat.</p>
+                <p>Pendaftaran kelas online maupun offline serta konfirmasi pembayaran dilakukan manual lewat chat sehingga rawan terlewat.</p>
               </article>
 
               <article class="callout-item" style="--i: 1">
                 <div class="callout-head">
                   <span class="callout-num">02</span>
-                  <h3>Materi Belajar Belum Terpusat</h3>
+                  <h3>Informasi Program Belum Terpusat</h3>
                   <span class="callout-leader" aria-hidden="true"></span>
                 </div>
-                <p>Video pelatihan tidak tersusun per modul dan instruktur tidak dapat memantau progres tonton siswa.</p>
+                <p>Katalog kelas, silabus materi, jadwal tatap muka, dan panduan e-book belum tersaji terstruktur dalam satu portal resmi.</p>
               </article>
 
               <article class="callout-item" style="--i: 2">
                 <div class="callout-head">
                   <span class="callout-num">03</span>
-                  <h3>Tanpa Evaluasi Kelulusan</h3>
+                  <h3>Pembelajaran Belum Terintegrasi</h3>
                   <span class="callout-leader" aria-hidden="true"></span>
                 </div>
-                <p>Belum ada ujian otomatis untuk mengukur pemahaman peserta sebelum dinyatakan lulus kelas.</p>
+                <p>Distribusi materi video, pemantauan progres belajar peserta, dan evaluasi pemahaman belum berjalan dalam satu sistem.</p>
               </article>
 
               <article class="callout-item" style="--i: 3">
                 <div class="callout-head">
                   <span class="callout-num">04</span>
-                  <h3>Sertifikat Diedit Satu per Satu</h3>
+                  <h3>Pengelolaan Operasional Tersebar</h3>
                   <span class="callout-leader" aria-hidden="true"></span>
                 </div>
-                <p>Nama peserta, nomor seri, dan predikat harus diubah manual di CorelDRAW pada setiap gelombang.</p>
+                <p>Data peserta, status akses belajar, dan rekap transaksi tersebar sehingga kurang efisien saat jumlah pendaftar meningkat.</p>
               </article>
             </div>
 
@@ -1213,19 +1696,19 @@
                 </div>
                 <div class="friction-rows">
                   <div class="friction-row">
-                    <small>TRANSAKSI</small>
-                    <strong>Cek Bukti Transfer Manual</strong>
-                    <span>Rekap chat WhatsApp satu per satu</span>
+                    <small>PENDAFTARAN &amp; BAYAR</small>
+                    <strong>Proses Chat Satu per Satu</strong>
+                    <span>Data pendaftar dan bukti transfer terpisah</span>
                   </div>
                   <div class="friction-row">
-                    <small>MATERI &amp; EVALUASI</small>
-                    <strong>Link Video Terpisah</strong>
-                    <span>Tanpa progres &amp; tanpa batas nilai lulus</span>
+                    <small>KATALOG &amp; MATERI</small>
+                    <strong>Tersebar di Banyak Media</strong>
+                    <span>Belum ada ruang belajar &amp; tracking progres</span>
                   </div>
                   <div class="friction-row">
-                    <small>SERTIFIKASI</small>
-                    <strong>SERTIFIKAT_ALUMNI.cdr</strong>
-                    <span>Edit nama, nomor seri, stempel manual</span>
+                    <small>OPERASIONAL STUDIO</small>
+                    <strong>Rekap Administrasi Manual</strong>
+                    <span>Sulit memantau siswa online &amp; offline aktif</span>
                   </div>
                 </div>
               </div>
@@ -1235,10 +1718,74 @@
       </section>
 
       <!-- =================================================================
-           SLIDE 03 (FULL DECK 04): ALTERNATING 6-STEP HORIZONTAL TIMELINE
+           SLIDE 04: SOLUSI DIGITAL YANG DIBANGUN (SERTIFIKAT DI POSISI AKHIR)
            ================================================================= -->
-      <section class="slide" data-slide="2" data-chapter="2"
-               data-notes="Klik angka 01 sampai 06 (atau tekan panah) untuk memandu perhatian dosen dari registrasi + verifikasi email sampai sertifikat resmi otomatis terbit di langkah 06.">
+      <section class="slide" data-slide="3" data-chapter="1"
+               data-notes="Untuk menjawab masalah tadi, kami merancang 4 pilar solusi terintegrasi: Portal Katalog & Checkout, Ruang Belajar & Quiz, Panel Admin Studio, serta penerbitan Sertifikat Digital Resmi.">
+        <div class="slide-foreground padded-layout">
+          <div class="section-header-row">
+            <div>
+              <span class="section-kicker">02 · SOLUSI DIGITAL</span>
+              <h2 class="slide-heading">Empat Pilar Fitur Utama Sistem</h2>
+              <p class="slide-lead">Integrasi layanan pendaftaran, pembelajaran mandiri, dan pengelolaan operasional studio</p>
+            </div>
+            <div class="header-chip">Ekosistem Terpadu</div>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="pillar-card">
+              <span class="pillar-tag">PILAR 01 · PUBLIK &amp; PENDAFTARAN</span>
+              <h3>Portal Katalog &amp; Checkout Terpadu</h3>
+              <ul class="pillar-list">
+                <li>Katalog kelas online dengan filter kategori software (AutoCAD, SketchUp, Revit, Enscape, Lainnya).</li>
+                <li>Halaman informasi kelas offline Makassar, katalog E-Book gratis, dan FAQ.</li>
+                <li>Pembuatan invoice otomatis (ARS-INV) serta unggah bukti transfer mandiri.</li>
+              </ul>
+            </article>
+
+            <article class="pillar-card is-crimson">
+              <span class="pillar-tag">PILAR 02 · PENGALAMAN SISWA</span>
+              <h3>Ruang Belajar &amp; Evaluasi Interaktif</h3>
+              <ul class="pillar-list">
+                <li>Video player terstruktur per modul dengan pelacakan progres &amp; Smart Resume.</li>
+                <li>Arena Quiz Evaluasi pilihan ganda dengan ambang batas kelulusan otomatis.</li>
+                <li>Pengisian rating dan ulasan testimoni peserta sebagai syarat akhir kelas.</li>
+              </ul>
+            </article>
+
+            <article class="pillar-card is-crimson">
+              <span class="pillar-tag">PILAR 03 · KENDALI PENGELOLA</span>
+              <h3>Panel Manajemen Admin Studio</h3>
+              <ul class="pillar-list">
+                <li>Verifikasi pembayaran peserta dan aktivasi akses belajar selama 365 hari.</li>
+                <li>Manajemen kelas online/offline, kurikulum modul &amp; materi, serta bank soal quiz.</li>
+                <li>Pengelolaan data peserta tatap muka (offline) dan moderasi testimoni beranda.</li>
+              </ul>
+            </article>
+
+            <article class="pillar-card">
+              <span class="pillar-tag">PILAR 04 · OUTPUT KELULUSAN</span>
+              <h3>Sertifikat Digital Resmi Studio</h3>
+              <ul class="pillar-list">
+                <li>Penerbitan sertifikat otomatis setelah seluruh materi dan evaluasi selesai.</li>
+                <li>Mengikuti desain resmi studio lengkap dengan nomor seri, stempel, dan tanda tangan.</li>
+                <li>Tampilan A4 Landscape siap unduh dan cetak langsung oleh peserta.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="slide-footnote">
+            <span><strong>Allfirst Rancang Studio</strong> · Web Platform</span>
+            <span>4 Pilar Layanan</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 05: ALUR LAYANAN END-TO-END (TIMELINE INTERAKTIF)
+           ================================================================= -->
+      <section class="slide" data-slide="4" data-chapter="2"
+               data-notes="Klik angka 01 sampai 06 untuk menunjukkan alur lengkap pengguna dari pendaftaran akun hingga menyelesaikan evaluasi dan memperoleh sertifikat kelulusan.">
         <div class="slide-backdrop" aria-hidden="true">
           <svg viewBox="0 0 1920 940" preserveAspectRatio="xMidYMid slice" fill="none">
             <defs>
@@ -1249,7 +1796,6 @@
               </radialGradient>
             </defs>
             <rect width="1920" height="940" fill="url(#endNodeGlow)"/>
-            <!-- Concentric Architectural Completion Rings around Node 06 -->
             <circle cx="1690" cy="495" r="175" stroke="rgba(16,185,129,0.16)" stroke-width="1"/>
             <circle cx="1690" cy="495" r="265" stroke="rgba(16,185,129,0.09)" stroke-width="1" stroke-dasharray="5 9"/>
           </svg>
@@ -1259,8 +1805,8 @@
           <div class="timeline-header">
             <div>
               <div class="crimson-rule" aria-hidden="true"></div>
-              <h2 class="slide-heading">Alur Sistem End-to-End</h2>
-              <p class="slide-lead">Enam tahapan terstruktur dari verifikasi akun hingga penerbitan sertifikat otomatis.</p>
+              <h2 class="slide-heading">Alur Layanan Sistem End-to-End</h2>
+              <p class="slide-lead">Enam tahapan terstruktur dari registrasi peserta hingga penyelesaian program pelatihan.</p>
             </div>
             <div class="timeline-hint">Klik nomor 01 sampai 06 untuk menyorot tahap aktif</div>
           </div>
@@ -1275,7 +1821,7 @@
               <div class="t-step pos-top is-reached is-current" data-step="0">
                 <div class="t-content">
                   <h3>Daftar &amp; Verifikasi</h3>
-                  <p>Akun baru wajib memverifikasi email lewat tautan Signed URL.</p>
+                  <p>Peserta membuat akun dan memverifikasi email pendaftaran.</p>
                 </div>
                 <div class="t-stem" aria-hidden="true"></div>
                 <button type="button" class="step-node-btn" data-step-btn="0" aria-label="Tahap 01 Daftar dan Verifikasi">01</button>
@@ -1286,14 +1832,14 @@
                 <div class="t-stem" aria-hidden="true"></div>
                 <div class="t-content">
                   <h3>Checkout &amp; Bukti</h3>
-                  <p>Invoice unik ARS terbit dan bukti transfer masuk disk privat.</p>
+                  <p>Invoice unik ARS terbit dan peserta mengunggah bukti transfer.</p>
                 </div>
               </div>
 
               <div class="t-step pos-top is-reached" data-step="2">
                 <div class="t-content">
                   <h3>Approval Admin</h3>
-                  <p>Admin memverifikasi bukti bayar dan membuka akses 365 hari.</p>
+                  <p>Admin memverifikasi pembayaran dan membuka akses kelas 365 hari.</p>
                 </div>
                 <div class="t-stem" aria-hidden="true"></div>
                 <button type="button" class="step-node-btn" data-step-btn="2" aria-label="Tahap 03 Approval Admin">03</button>
@@ -1304,63 +1850,404 @@
                 <div class="t-stem" aria-hidden="true"></div>
                 <div class="t-content">
                   <h3>Belajar 100%</h3>
-                  <p>Siswa menyelesaikan seluruh modul video dengan Smart Resume.</p>
+                  <p>Peserta menyelesaikan seluruh modul video di ruang belajar.</p>
                 </div>
               </div>
 
               <div class="t-step pos-top is-reached" data-step="4">
                 <div class="t-content">
                   <h3>Quiz &amp; Testimoni</h3>
-                  <p>Lulus 10 soal evaluasi (nilai minimal 70) lalu mengisi rating ulasan.</p>
+                  <p>Mengerjakan soal evaluasi (nilai &ge; 70) dan mengisi ulasan.</p>
                 </div>
                 <div class="t-stem" aria-hidden="true"></div>
                 <button type="button" class="step-node-btn" data-step-btn="4" aria-label="Tahap 05 Quiz dan Testimoni">05</button>
               </div>
 
               <div class="t-step pos-bottom is-final is-reached" data-step="5">
-                <button type="button" class="step-node-btn" data-step-btn="5" aria-label="Tahap 06 Sertifikat Resmi Terbit">06</button>
+                <button type="button" class="step-node-btn" data-step-btn="5" aria-label="Tahap 06 Kelulusan dan Sertifikat">06</button>
                 <div class="t-stem" aria-hidden="true"></div>
                 <div class="t-content">
-                  <h3>Sertifikat Terbit</h3>
-                  <p>Sertifikat A4 resmi lengkap dengan stempel dan tanda tangan terbit.</p>
+                  <h3>Kelulusan Resmi</h3>
+                  <p>Sertifikat resmi A4 dengan stempel &amp; tanda tangan siap diunduh.</p>
                 </div>
               </div>
             </div>
           </div>
 
           <div class="timeline-footer-note">
-            <span><strong>Jalur Studio Offline:</strong> Admin dapat mendaftarkan peserta tatap muka langsung dan menerbitkan sertifikat resmi sesuai nomor urut studio.</span>
+            <span><strong>Jalur Kelas Offline:</strong> Admin dapat mendaftarkan peserta tatap muka langsung melalui panel admin studio.</span>
             <span>Allfirst Rancang Studio</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 06: TEKNOLOGI & ARSITEKTUR SISTEM (TANPA BAGIAN KEAMANAN)
+           ================================================================= -->
+      <section class="slide" data-slide="5" data-chapter="2"
+               data-notes="Jelaskan teknologi yang digunakan (Laravel PHP 8.5, Tailwind CSS v4, Vite, SQLite/MySQL) dan arsitektur MVC yang membagi layanan menjadi 3 portal utama.">
+        <div class="slide-foreground padded-layout">
+          <div class="section-header-row">
+            <div>
+              <span class="section-kicker">03 · TEKNOLOGI &amp; ARSITEKTUR</span>
+              <h2 class="slide-heading">Teknologi &amp; Arsitektur Sistem</h2>
+              <p class="slide-lead">Dibangun menggunakan arsitektur Model–View–Controller (MVC) untuk kejelasan struktur dan kemudahan pengembangan</p>
+            </div>
+            <div class="header-chip">Laravel + Tailwind CSS</div>
+          </div>
+
+          <div class="arch-grid">
+            <div class="arch-panel">
+              <div class="arch-panel-head">STACK TEKNOLOGI PENGEMBANGAN</div>
+              <div class="arch-panel-body">
+                <div class="tech-row">
+                  <small>Backend Framework</small>
+                  <strong>Laravel (PHP 8.5)</strong>
+                  <span>Routing terstruktur, Eloquent ORM, Blade Engine, dan manajemen state belajar.</span>
+                </div>
+                <div class="tech-row">
+                  <small>Frontend &amp; Asset Bundling</small>
+                  <strong>Blade Template + Tailwind CSS v4 + Vite</strong>
+                  <span>Antarmuka bersih dan responsif di desktop maupun perangkat mobile.</span>
+                </div>
+                <div class="tech-row">
+                  <small>Basis Data Relasional</small>
+                  <strong>MySQL / SQLite</strong>
+                  <span>Relasi terstruktur untuk user, kelas, modul, materi, transaksi, quiz, &amp; sertifikat.</span>
+                </div>
+                <div class="tech-row">
+                  <small>Media &amp; Notifikasi Email</small>
+                  <strong>Video Streaming &amp; SMTP Mailer</strong>
+                  <span>Mendukung streaming video lokal / YouTube embed serta pengiriman email otomatis.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-panel is-crimson">
+              <div class="arch-panel-head">ARSITEKTUR 3 PORTAL TERINTEGRASI (MVC)</div>
+              <div class="arch-panel-body">
+                <div class="portal-card">
+                  <h3>1. Portal Publik (Pengunjung)</h3>
+                  <p>Menyajikan beranda studio, katalog kelas online dengan filter software, halaman kelas offline, katalog e-book referensi, FAQ, serta cuplikan video pratinjau gratis.</p>
+                </div>
+                <div class="portal-card is-crimson">
+                  <h3>2. Portal Peserta / Siswa (LMS)</h3>
+                  <p>Menangani registrasi &amp; dashboard kelas aktif, checkout &amp; unggah bukti pembayaran, ruang belajar video dengan pelacakan progres, quiz evaluasi, dan sertifikat.</p>
+                </div>
+                <div class="portal-card">
+                  <h3>3. Panel Manajemen Admin</h3>
+                  <p>Menangani pengaturan konten beranda (hero, promo, rekening), verifikasi bukti transfer, CRUD kelas &amp; kurikulum, bank soal quiz per kelas, data siswa, &amp; moderasi testimoni.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-footnote">
+            <span><strong>Arsitektur Modular</strong> · Pemisahan Controller Publik, Siswa, dan Admin</span>
+            <span>MVC Pattern</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 07: SHOWCASE UI 1 — PORTAL PUBLIK & KATALOG KELAS
+           ================================================================= -->
+      <section class="slide" data-slide="6" data-chapter="3"
+               data-notes="Tampilkan hasil implementasi nyata pada halaman Beranda dan Katalog Kelas Online yang sudah dilengkapi gambar sampul bertema arsitektur. Klik gambar untuk zoom jika perlu.">
+        <div class="slide-foreground padded-layout">
+          <div class="section-header-row">
+            <div>
+              <span class="section-kicker">04 · IMPLEMENTASI ANTARMUKA PUBLIK</span>
+              <h2 class="slide-heading">Portal Utama &amp; Katalog Kelas Online</h2>
+              <p class="slide-lead">Halaman beranda dan direktori kelas lengkap dengan filter kategori software serta sampul visual kelas</p>
+            </div>
+            <div class="header-chip">Klik Gambar untuk Zoom</div>
+          </div>
+
+          <div class="showcase-2col">
+            <div class="showcase-card">
+              <div class="browser-frame">
+                <div class="browser-chrome">
+                  <div class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <span class="browser-url">http://allfirst.id/</span>
+                </div>
+                <button type="button" class="zoom-trigger" data-zoom-src="assets/01-beranda.png" data-zoom-title="Halaman Beranda Allfirst Rancang Studio" aria-label="Perbesar screenshot Beranda">
+                  <img src="assets/01-beranda.png" alt="Screenshot Halaman Beranda Allfirst Rancang Studio" width="1440" height="900">
+                </button>
+              </div>
+              <div class="showcase-caption">
+                <div class="showcase-caption-head">
+                  <h3>Halaman Beranda Studio</h3>
+                  <span>PORTAL UTAMA</span>
+                </div>
+                <p>Menampilkan hero profil studio, tombol navigasi ke katalog kelas, program unggulan, testimoni alumni, serta tombol konsultasi WhatsApp melayang.</p>
+              </div>
+            </div>
+
+            <div class="showcase-card">
+              <div class="browser-frame">
+                <div class="browser-chrome">
+                  <div class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <span class="browser-url">http://allfirst.id/kelas-online</span>
+                </div>
+                <button type="button" class="zoom-trigger" data-zoom-src="assets/02-katalog.png" data-zoom-title="Katalog Kelas Online Allfirst Rancang Studio" aria-label="Perbesar screenshot Katalog Kelas Online">
+                  <img src="assets/02-katalog.png" alt="Screenshot Katalog Kelas Online" width="1440" height="900">
+                </button>
+              </div>
+              <div class="showcase-caption">
+                <div class="showcase-caption-head">
+                  <h3>Katalog Kelas &amp; Filter Software</h3>
+                  <span>5 KATEGORI</span>
+                </div>
+                <p>Memudahkan calon peserta menyaring program AutoCAD, SketchUp, Revit, Enscape, maupun Lainnya lengkap dengan harga dan sampul kelas.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-footnote">
+            <span><strong>Tangkapan Layar Langsung</strong> · Server Aplikasi Lokal</span>
+            <span>Halaman Publik</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 08: SHOWCASE UI 2 — CLASSROOM, QUIZ & SERTIFIKAT
+           ================================================================= -->
+      <section class="slide" data-slide="7" data-chapter="4"
+               data-notes="Tampilkan alur utama peserta: pertama Ruang Belajar (video player dan silabus modul), kedua Arena Quiz Evaluasi, dan ketiga hasil akhir Sertifikat Resmi studio dengan stempel dan tanda tangan pimpinan.">
+        <div class="slide-foreground padded-layout">
+          <div class="section-header-row">
+            <div>
+              <span class="section-kicker">05 · IMPLEMENTASI ANTARMUKA SISWA</span>
+              <h2 class="slide-heading">Ruang Belajar, Quiz Evaluasi &amp; Sertifikat</h2>
+              <p class="slide-lead">Pengalaman belajar mandiri siswa mulai dari menonton materi video hingga pencetakan sertifikat resmi</p>
+            </div>
+            <div class="header-chip">Klik Gambar untuk Zoom</div>
+          </div>
+
+          <div class="showcase-3col">
+            <div class="showcase-card">
+              <div class="browser-frame">
+                <div class="browser-chrome">
+                  <div class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <span class="browser-url">.../belajar</span>
+                </div>
+                <button type="button" class="zoom-trigger" data-zoom-src="assets/03-classroom.png" data-zoom-title="1. Ruang Belajar Siswa (Classroom)" aria-label="Perbesar screenshot Ruang Belajar">
+                  <img src="assets/03-classroom.png" alt="Screenshot Ruang Belajar Siswa" width="1440" height="900">
+                </button>
+              </div>
+              <div class="showcase-caption">
+                <div class="showcase-caption-head">
+                  <h3>1. Ruang Belajar (Classroom)</h3>
+                  <span>MATERI VIDEO</span>
+                </div>
+                <p>Pemutar video terintegrasi dengan silabus modul di samping kanan dan indikator progres belajar.</p>
+              </div>
+            </div>
+
+            <div class="showcase-card">
+              <div class="browser-frame">
+                <div class="browser-chrome">
+                  <div class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <span class="browser-url">.../quiz</span>
+                </div>
+                <button type="button" class="zoom-trigger" data-zoom-src="assets/04-quiz.png" data-zoom-title="2. Arena Quiz Evaluasi Akhir" aria-label="Perbesar screenshot Arena Quiz Evaluasi">
+                  <img src="assets/04-quiz.png" alt="Screenshot Arena Quiz Evaluasi" width="1440" height="900">
+                </button>
+              </div>
+              <div class="showcase-caption">
+                <div class="showcase-caption-head">
+                  <h3>2. Arena Quiz Evaluasi</h3>
+                  <span>PASSING GRADE 70</span>
+                </div>
+                <p>Evaluasi pemahaman materi dengan peta navigasi nomor soal dan penilaian otomatis.</p>
+              </div>
+            </div>
+
+            <div class="showcase-card">
+              <div class="browser-frame">
+                <div class="browser-chrome">
+                  <div class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <span class="browser-url">.../sertifikat</span>
+                </div>
+                <button type="button" class="zoom-trigger" data-zoom-src="assets/05-sertifikat.png" data-zoom-title="3. Sertifikat Resmi Studio (A4 Landscape)" aria-label="Perbesar screenshot Sertifikat Resmi">
+                  <img src="assets/05-sertifikat.png" alt="Screenshot Sertifikat Resmi Studio" width="1440" height="900">
+                </button>
+              </div>
+              <div class="showcase-caption">
+                <div class="showcase-caption-head">
+                  <h3>3. Sertifikat Resmi Studio</h3>
+                  <span>A4 LANDSCAPE</span>
+                </div>
+                <p>Dicetak otomatis di atas template resmi dengan nama peserta, nomor seri, stempel, dan tanda tangan.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-footnote">
+            <span><strong>Alur Belajar Siswa</strong> · Dari Classroom hingga Klaim Kelulusan</span>
+            <span>Portal Siswa</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 09: SHOWCASE UI 3 — PANEL MANAJEMEN ADMIN STUDIO
+           ================================================================= -->
+      <section class="slide" data-slide="8" data-chapter="4"
+               data-notes="Tampilkan sisi pengelola (Admin Panel) yang memudahkan Kak Asrul memverifikasi pembayaran siswa, mengatur bank soal quiz per kelas melalui dropdown dan edit di tempat, serta mengelola kelas dan data siswa.">
+        <div class="slide-foreground padded-layout">
+          <div class="section-header-row">
+            <div>
+              <span class="section-kicker">05 · IMPLEMENTASI ANTARMUKA ADMIN</span>
+              <h2 class="slide-heading">Panel Manajemen Admin Studio</h2>
+              <p class="slide-lead">Kendali terpusat bagi pengelola studio untuk verifikasi transaksi, materi kurikulum, siswa, &amp; bank soal quiz</p>
+            </div>
+            <div class="header-chip">Klik Gambar untuk Zoom</div>
+          </div>
+
+          <div class="showcase-2col">
+            <div class="showcase-card">
+              <div class="browser-frame">
+                <div class="browser-chrome">
+                  <div class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <span class="browser-url">http://allfirst.id/admin/transaksi</span>
+                </div>
+                <button type="button" class="zoom-trigger" data-zoom-src="assets/06-admin-transaksi.png" data-zoom-title="Admin Panel — Verifikasi Pembayaran Siswa" aria-label="Perbesar screenshot Admin Verifikasi Transaksi">
+                  <img src="assets/06-admin-transaksi.png" alt="Screenshot Admin Verifikasi Pembayaran Siswa" width="1440" height="900">
+                </button>
+              </div>
+              <div class="showcase-caption">
+                <div class="showcase-caption-head">
+                  <h3>Verifikasi Pembayaran Siswa</h3>
+                  <span>ADMIN TRANSAKSI</span>
+                </div>
+                <p>Admin dapat memfilter status transaksi, memeriksa bukti transfer peserta, dan menyetujui pembukaan akses kelas 365 hari.</p>
+              </div>
+            </div>
+
+            <div class="showcase-card">
+              <div class="browser-frame">
+                <div class="browser-chrome">
+                  <div class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                  <span class="browser-url">http://allfirst.id/admin/quiz</span>
+                </div>
+                <button type="button" class="zoom-trigger" data-zoom-src="assets/07-admin-quiz.png" data-zoom-title="Admin Panel — Kelola Bank Soal Quiz per Kelas" aria-label="Perbesar screenshot Admin Kelola Quiz">
+                  <img src="assets/07-admin-quiz.png" alt="Screenshot Admin Kelola Bank Soal Quiz" width="1440" height="900">
+                </button>
+              </div>
+              <div class="showcase-caption">
+                <div class="showcase-caption-head">
+                  <h3>Kelola Bank Soal Quiz</h3>
+                  <span>DROPDOWN &amp; IN-PLACE EDIT</span>
+                </div>
+                <p>Memilih kelas lewat dropdown, menambah soal baru, mengedit teks pertanyaan langsung di tempat, atau mereset ke soal standar.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-footnote">
+            <span><strong>Panel Admin Allfirst</strong> · Juga mencakup Data Siswa Online/Offline, Kelola Kelas &amp; Kurikulum, dan Moderasi Testimoni</span>
+            <span>Panel Admin</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SLIDE 10: KESIMPULAN & DEMO APLIKASI (TANPA TESTING / UAT)
+           ================================================================= -->
+      <section class="slide" data-slide="9" data-chapter="5"
+               data-notes="Simpulkan pencapaian proyek PBL digitalisasi layanan Allfirst Rancang Studio, lalu tutup presentasi dengan mempersilakan sesi demo langsung aplikasi dan tanya jawab.">
+        <div class="slide-backdrop" aria-hidden="true">
+          <svg viewBox="0 0 1920 940" preserveAspectRatio="xMidYMid slice" fill="none">
+            <defs>
+              <radialGradient id="closingOrb" cx="85%" cy="78%" r="44%">
+                <stop offset="0%" stop-color="#D11F2E" stop-opacity="0.28"/>
+                <stop offset="55%" stop-color="#2563EB" stop-opacity="0.12"/>
+                <stop offset="100%" stop-color="#050B18" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="1920" height="940" fill="url(#closingOrb)"/>
+          </svg>
+        </div>
+
+        <div class="slide-foreground padded-layout">
+          <div class="section-header-row">
+            <div>
+              <span class="section-kicker">06 · PENUTUP PRESENTASI</span>
+              <h2 class="slide-heading">Kesimpulan &amp; Demo Aplikasi</h2>
+              <p class="slide-lead">Ringkasan implementasi digitalisasi layanan pelatihan pada Allfirst Rancang Studio</p>
+            </div>
+            <div class="header-chip">Siap Demo Live</div>
+          </div>
+
+          <div class="closing-grid">
+            <article class="closing-card">
+              <span>01 · LAYANAN TERINTEGRASI</span>
+              <h3>Digitalisasi Menyeluruh</h3>
+              <p>Pendaftaran kelas online dan offline, katalog program, transaksi pembayaran, hingga pengelolaan data studio kini terintegrasi dalam satu portal web resmi.</p>
+            </article>
+
+            <article class="closing-card">
+              <span>02 · PEMBELAJARAN MANDIRI</span>
+              <h3>Alur Belajar Terstruktur</h3>
+              <p>Peserta memperoleh pengalaman belajar yang terarah melalui modul video, pelacakan progres, evaluasi pemahaman, dan penerbitan sertifikat otomatis.</p>
+            </article>
+
+            <article class="closing-card">
+              <span>03 · KEMUDAHAN PENGELOLA</span>
+              <h3>Efisiensi Operasional Studio</h3>
+              <p>Admin studio memiliki kendali terpusat untuk verifikasi pembayaran, pembaruan kurikulum &amp; bank soal, manajemen peserta, dan kurasi konten beranda.</p>
+            </article>
+          </div>
+
+          <div class="closing-hero">
+            <div class="closing-hero-text">
+              <h3>Terima Kasih atas Perhatian Anda</h3>
+              <p>Selanjutnya: Sesi Demo Langsung Aplikasi Website &amp; Tanya Jawab</p>
+              <small>POLITEKNIK NEGERI UJUNG PANDANG · TEKNIK KOMPUTER &amp; JARINGAN · 2026</small>
+            </div>
+
+            <div class="closing-logo-box">
+              <img src="assets/logo-ars.png" alt="Logo Allfirst Rancang Studio">
+              <span>ALLFIRST<br>RANCANG STUDIO</span>
+            </div>
+          </div>
+
+          <div class="slide-footnote">
+            <span><strong>Presentasi PBL</strong> · Digitalisasi Layanan Pelatihan Arsitektur Berbasis Web</span>
+            <span>Terima Kasih</span>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- Interactive Bottom Chapter Bar (Adapted from Ref 3) -->
+    <!-- Bottom Chapter Navigation Bar (6 Active Chapters covering 10 Slides) -->
     <nav class="chapter-bar" aria-label="Navigasi bab presentasi">
-      <button type="button" class="chapter-btn is-active" data-jump="0">
-        <span class="chapter-idx">01</span>
-        <span class="chapter-label">Pembuka</span>
+      <button type="button" class="chapter-btn is-active" data-chapter-btn="0" data-jump="0">
+        <span class="chapter-idx">01 · SLIDE 01–02</span>
+        <span class="chapter-label">Pembuka &amp; Tim</span>
       </button>
-      <button type="button" class="chapter-btn" data-jump="1">
-        <span class="chapter-idx">02</span>
-        <span class="chapter-label">Masalah Mitra</span>
+      <button type="button" class="chapter-btn" data-chapter-btn="1" data-jump="2">
+        <span class="chapter-idx">02 · SLIDE 03–04</span>
+        <span class="chapter-label">Masalah &amp; Solusi</span>
       </button>
-      <button type="button" class="chapter-btn" data-jump="2">
-        <span class="chapter-idx">03</span>
-        <span class="chapter-label">Alur Sistem</span>
+      <button type="button" class="chapter-btn" data-chapter-btn="2" data-jump="4">
+        <span class="chapter-idx">03 · SLIDE 05–06</span>
+        <span class="chapter-label">Alur &amp; Teknologi</span>
       </button>
-      <button type="button" class="chapter-btn" disabled title="Dibangun pada Tahap 2 setelah sampel disetujui">
-        <span class="chapter-idx">04 / TAHAP 2</span>
-        <span class="chapter-label">Fitur &amp; Sertifikat</span>
+      <button type="button" class="chapter-btn" data-chapter-btn="3" data-jump="6">
+        <span class="chapter-idx">04 · SLIDE 07</span>
+        <span class="chapter-label">Portal Publik</span>
       </button>
-      <button type="button" class="chapter-btn" disabled title="Dibangun pada Tahap 2 setelah sampel disetujui">
-        <span class="chapter-idx">05 / TAHAP 2</span>
-        <span class="chapter-label">Pengujian &amp; Keamanan</span>
+      <button type="button" class="chapter-btn" data-chapter-btn="4" data-jump="7">
+        <span class="chapter-idx">05 · SLIDE 08–09</span>
+        <span class="chapter-label">Siswa &amp; Admin</span>
       </button>
-      <button type="button" class="chapter-btn" disabled title="Dibangun pada Tahap 2 setelah sampel disetujui">
-        <span class="chapter-idx">06 / TAHAP 2</span>
-        <span class="chapter-label">Validasi UAT &amp; Demo</span>
+      <button type="button" class="chapter-btn" data-chapter-btn="5" data-jump="9">
+        <span class="chapter-idx">06 · SLIDE 10</span>
+        <span class="chapter-label">Penutup &amp; Demo</span>
       </button>
     </nav>
   </div>
@@ -1401,28 +2288,31 @@
       const dialogClose = document.getElementById('dialog-close');
 
       let currentSlide = 0;
-      let activeStep = 5;
 
       function setTimelineStep(stepIdx) {
-        activeStep = Math.max(0, Math.min(stepEls.length - 1, stepIdx));
+        const clampedStep = Math.max(0, Math.min(stepEls.length - 1, stepIdx));
         stepEls.forEach((el, idx) => {
-          el.classList.toggle('is-reached', idx <= activeStep);
-          el.classList.toggle('is-current', idx === activeStep);
+          el.classList.toggle('is-reached', idx <= clampedStep);
+          el.classList.toggle('is-current', idx === clampedStep);
         });
-        const pct = (activeStep / (stepEls.length - 1)) * 100;
-        beam.style.width = pct + '%';
+        const pct = (clampedStep / (stepEls.length - 1)) * 100;
+        if (beam) beam.style.width = pct + '%';
       }
 
       function goToSlide(index) {
         const clamped = Math.max(0, Math.min(slides.length - 1, index));
         currentSlide = clamped;
         slides.forEach((s, idx) => s.classList.toggle('is-active', idx === currentSlide));
+
+        const activeChapter = Number(slides[currentSlide].dataset.chapter);
         chapterBtns.forEach((b) => {
-          b.classList.toggle('is-active', Number(b.dataset.jump) === currentSlide);
+          b.classList.toggle('is-active', Number(b.dataset.chapterBtn) === activeChapter);
         });
+
         counterEl.textContent = String(currentSlide + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
         notesText.textContent = slides[currentSlide].dataset.notes || '';
-        if (currentSlide === 2) {
+
+        if (currentSlide === 4) {
           setTimelineStep(5);
         }
       }
