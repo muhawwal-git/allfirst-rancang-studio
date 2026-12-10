@@ -440,7 +440,7 @@
     }
 
     /* =========================================================================
-       SLIDE 02: TIM PENGEMBANG (4 KARTU SEJAJAR - TANPA BADGE PERAN)
+       SLIDE 02: TIM PENGEMBANG (MINIMALIS - HANYA NAMA & NIM, TANPA BADGE PROFIL)
        ========================================================================= */
     .padded-layout {
       display: flex;
@@ -451,91 +451,51 @@
     }
     .team-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 22px;
-      align-items: stretch;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 56px;
+      align-items: center;
       margin: auto 0;
+      max-width: 1080px;
     }
     .team-card {
       position: relative;
-      border-radius: 16px;
-      border: 1px solid var(--hairline);
-      background: linear-gradient(170deg, rgba(16, 30, 58, 0.85) 0%, rgba(7, 14, 30, 0.92) 100%);
-      padding: 28px 22px;
+      padding: 20px 8px 22px 24px;
+      border-bottom: 1px solid var(--hairline-strong);
+      border-left: 2px solid rgba(209, 31, 46, 0.55);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      justify-content: space-between;
-      min-height: 360px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      overflow: hidden;
+      align-items: flex-start;
+      text-align: left;
+      gap: 6px;
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(14px);
       transition: opacity 460ms var(--ease-out), transform 460ms var(--ease-out);
       transition-delay: calc(var(--i) * 80ms);
+    }
+    .team-card:nth-child(even) {
+      border-left-color: rgba(59, 130, 246, 0.55);
     }
     .slide.is-active .team-card {
       opacity: 1;
       transform: translateY(0);
     }
-    .team-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--crimson) 0%, var(--sapphire) 100%);
-    }
     .team-idx {
-      align-self: flex-start;
       font-family: var(--font-mono);
       font-size: 11px;
       color: var(--text-muted);
       letter-spacing: 0.08em;
     }
-    .team-avatar {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      border: 2px solid rgba(147, 197, 253, 0.35);
-      background: radial-gradient(circle at 30% 30%, rgba(37, 99, 235, 0.28), rgba(15, 29, 58, 0.95));
-      display: grid;
-      place-items: center;
-      font-family: var(--font-display);
-      font-size: 30px;
-      font-weight: 700;
-      color: var(--text-primary);
-      box-shadow: 0 0 26px rgba(37, 99, 235, 0.22);
-      margin: 10px 0 14px;
-    }
-    .team-card:nth-child(odd) .team-avatar {
-      border-color: rgba(244, 63, 94, 0.48);
-      background: radial-gradient(circle at 30% 30%, rgba(209, 31, 46, 0.28), rgba(15, 29, 58, 0.95));
-      box-shadow: 0 0 26px rgba(209, 31, 46, 0.22);
-    }
     .team-name {
       font-family: var(--font-display);
-      font-size: 18px;
+      font-size: 22px;
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.25;
       color: var(--text-primary);
-      min-height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
     .team-nim {
-      margin-top: 16px;
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--hairline-strong);
-      background: rgba(5, 11, 24, 0.72);
       font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 500;
       color: #93C5FD;
       letter-spacing: 0.04em;
     }
@@ -622,11 +582,11 @@
       z-index: 2;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 15px;
     }
     .callout-item {
       position: relative;
-      padding-right: 34px;
+      padding-right: 26px;
       opacity: 0;
       transform: translateY(14px);
       transition: opacity 460ms var(--ease-out), transform 460ms var(--ease-out);
@@ -639,35 +599,37 @@
     .callout-head {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 6px;
+      gap: 10px;
+      margin-bottom: 4px;
     }
     .callout-num {
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 600;
       color: var(--crimson-bright);
+      flex-shrink: 0;
     }
     .callout-item h3 {
       font-family: var(--font-display);
-      font-size: 18px;
+      font-size: 16.5px;
       font-weight: 600;
+      line-height: 1.25;
       color: var(--text-primary);
       letter-spacing: -0.015em;
-      white-space: nowrap;
     }
     .callout-leader {
       flex: 1;
       height: 1px;
-      margin-left: 10px;
+      min-width: 18px;
+      margin-left: 8px;
       background: linear-gradient(90deg, rgba(244, 63, 94, 0.72) 0%, rgba(191, 219, 254, 0.16) 100%);
     }
     .callout-item p {
-      font-size: 14px;
-      line-height: 1.48;
+      font-size: 13px;
+      line-height: 1.42;
       color: var(--text-secondary);
-      padding-left: 28px;
-      max-width: 44ch;
+      padding-left: 26px;
+      max-width: 50ch;
     }
 
     .friction-stage {
@@ -1554,7 +1516,7 @@
       </section>
 
       <!-- =================================================================
-           SLIDE 02: TIM PENGEMBANG (TANPA BADGE PERAN)
+           SLIDE 02: TIM PENGEMBANG (MINIMALIS - NAMA & NIM)
            ================================================================= -->
       <section class="slide" data-slide="1" data-chapter="0"
                data-notes="Berikut adalah anggota tim pengembang kami dari Program Studi Teknik Komputer dan Jaringan Politeknik Negeri Ujung Pandang.">
@@ -1565,36 +1527,31 @@
               <h2 class="slide-heading">Tim Pengembang</h2>
               <p class="slide-lead">Program Studi Teknik Komputer &amp; Jaringan — Politeknik Negeri Ujung Pandang</p>
             </div>
-            <div class="header-chip">4 Anggota Kelompok</div>
           </div>
 
           <div class="team-grid">
             <article class="team-card" style="--i: 0">
-              <span class="team-idx">ANGGOTA · 01</span>
-              <div class="team-avatar">AU</div>
+              <span class="team-idx">01</span>
               <h3 class="team-name">Asvina Unayah</h3>
-              <div class="team-nim">NIM. 471 25 023</div>
+              <div class="team-nim">471 25 023</div>
             </article>
 
             <article class="team-card" style="--i: 1">
-              <span class="team-idx">ANGGOTA · 02</span>
-              <div class="team-avatar">MA</div>
+              <span class="team-idx">02</span>
               <h3 class="team-name">Muhammad Awwalul Ramadhan</h3>
-              <div class="team-nim">NIM. 471 25 066</div>
+              <div class="team-nim">471 25 066</div>
             </article>
 
             <article class="team-card" style="--i: 2">
-              <span class="team-idx">ANGGOTA · 03</span>
-              <div class="team-avatar">MF</div>
+              <span class="team-idx">03</span>
               <h3 class="team-name">Muh Faridz Rayhan Munier</h3>
-              <div class="team-nim">NIM. 471 25 060</div>
+              <div class="team-nim">471 25 060</div>
             </article>
 
             <article class="team-card" style="--i: 3">
-              <span class="team-idx">ANGGOTA · 04</span>
-              <div class="team-avatar">MR</div>
+              <span class="team-idx">04</span>
               <h3 class="team-name">Muh. Rafay Ali Humam</h3>
-              <div class="team-nim">NIM. 471 25 096</div>
+              <div class="team-nim">471 25 096</div>
             </article>
           </div>
 
@@ -1606,10 +1563,10 @@
       </section>
 
       <!-- =================================================================
-           SLIDE 03: PROFIL MITRA & AKAR MASALAH (DIGITALISASI UMUM)
+           SLIDE 03: PROFIL MITRA & MASALAH / KEBUTUHAN MITRA
            ================================================================= -->
       <section class="slide" data-slide="2" data-chapter="1"
-               data-notes="Jelaskan profil mitra Allfirst Rancang Studio Makassar yang dipimpin oleh Ir. Muhammad Asrul, ST., MOS, serta 4 kendala layanan sebelum sistem web terpadu dibangun.">
+               data-notes="Jelaskan profil mitra Allfirst Rancang Studio Makassar yang dipimpin oleh Ir. Muhammad Asrul, ST., MOS, serta 4 masalah dan kebutuhan utama mitra: keterbatasan jangkauan kelas offline, kebutuhan LMS video mandiri, pendaftaran & pembayaran manual via chat, serta evaluasi & sertifikasi yang belum otomatis.">
         <div class="slide-backdrop" aria-hidden="true">
           <svg viewBox="0 0 1920 940" preserveAspectRatio="xMidYMid slice" fill="none">
             <defs>
@@ -1629,13 +1586,13 @@
           <aside class="split-rail-left">
             <div>
               <div class="crimson-rule" aria-hidden="true"></div>
-              <h2 class="slide-heading">Profil Mitra &amp; Masalah</h2>
+              <h2 class="slide-heading">Masalah &amp; Kebutuhan Mitra</h2>
               <p class="slide-lead">
-                Empat hambatan layanan pelatihan sebelum sistem web terpadu diterapkan di studio.
+                Empat kendala dan kebutuhan utama Allfirst Rancang Studio sebelum sistem web terpadu diterapkan.
               </p>
 
               <ol class="left-chapter-list">
-                <li class="is-current"><span>01</span> Masalah Lapangan</li>
+                <li class="is-current"><span>01</span> Masalah &amp; Kebutuhan</li>
                 <li><span>02</span> Empat Pilar Solusi</li>
               </ol>
             </div>
@@ -1651,37 +1608,37 @@
               <article class="callout-item" style="--i: 0">
                 <div class="callout-head">
                   <span class="callout-num">01</span>
-                  <h3>Pendaftaran &amp; Pembayaran di Chat</h3>
+                  <h3>Keterbatasan Jangkauan Kelas Offline</h3>
                   <span class="callout-leader" aria-hidden="true"></span>
                 </div>
-                <p>Pendaftaran kelas online maupun offline serta konfirmasi pembayaran dilakukan manual lewat chat sehingga rawan terlewat.</p>
+                <p>Selama ini pelatihan masih berfokus pada kelas tatap muka di studio Makassar, sehingga calon peserta dari luar daerah atau yang terbentur jadwal belum bisa ikut belajar secara fleksibel.</p>
               </article>
 
               <article class="callout-item" style="--i: 1">
                 <div class="callout-head">
                   <span class="callout-num">02</span>
-                  <h3>Informasi Program Belum Terpusat</h3>
+                  <h3>Kebutuhan Ruang Belajar Mandiri Berbasis Video</h3>
                   <span class="callout-leader" aria-hidden="true"></span>
                 </div>
-                <p>Katalog kelas, silabus materi, jadwal tatap muka, dan panduan e-book belum tersaji terstruktur dalam satu portal resmi.</p>
+                <p>Mitra menginginkan platform LMS online agar peserta baru (maupun alumni offline sebagai bonus akses) dapat belajar mandiri lewat video terstruktur per modul dan mengulang materi kapan saja.</p>
               </article>
 
               <article class="callout-item" style="--i: 2">
                 <div class="callout-head">
                   <span class="callout-num">03</span>
-                  <h3>Pembelajaran Belum Terintegrasi</h3>
+                  <h3>Pendaftaran &amp; Pembayaran Masih Manual via Chat</h3>
                   <span class="callout-leader" aria-hidden="true"></span>
                 </div>
-                <p>Distribusi materi video, pemantauan progres belajar peserta, dan evaluasi pemahaman belum berjalan dalam satu sistem.</p>
+                <p>Proses daftar peserta, pengecekan bukti transfer, dan rekap data kelas masih tersebar di WhatsApp sehingga kurang efisien saat peserta bertambah.</p>
               </article>
 
               <article class="callout-item" style="--i: 3">
                 <div class="callout-head">
                   <span class="callout-num">04</span>
-                  <h3>Pengelolaan Operasional Tersebar</h3>
+                  <h3>Evaluasi &amp; Sertifikasi Belum Otomatis</h3>
                   <span class="callout-leader" aria-hidden="true"></span>
                 </div>
-                <p>Data peserta, status akses belajar, dan rekap transaksi tersebar sehingga kurang efisien saat jumlah pendaftar meningkat.</p>
+                <p>Belum ada sistem kuis evaluasi standar kelulusan, serta penerbitan sertifikat resmi masih harus mengedit nama dan nomor seri satu per satu di CorelDRAW.</p>
               </article>
             </div>
 
@@ -1696,19 +1653,19 @@
                 </div>
                 <div class="friction-rows">
                   <div class="friction-row">
+                    <small>JANGKAUAN &amp; MATERI</small>
+                    <strong>Fokus Kelas Offline Studio</strong>
+                    <span>Belum ada LMS video mandiri lintas daerah</span>
+                  </div>
+                  <div class="friction-row">
                     <small>PENDAFTARAN &amp; BAYAR</small>
-                    <strong>Proses Chat Satu per Satu</strong>
-                    <span>Data pendaftar dan bukti transfer terpisah</span>
+                    <strong>Manual via Chat WhatsApp</strong>
+                    <span>Cek bukti transfer &amp; rekap data tersebar</span>
                   </div>
                   <div class="friction-row">
-                    <small>KATALOG &amp; MATERI</small>
-                    <strong>Tersebar di Banyak Media</strong>
-                    <span>Belum ada ruang belajar &amp; tracking progres</span>
-                  </div>
-                  <div class="friction-row">
-                    <small>OPERASIONAL STUDIO</small>
-                    <strong>Rekap Administrasi Manual</strong>
-                    <span>Sulit memantau siswa online &amp; offline aktif</span>
+                    <small>EVALUASI &amp; SERTIFIKASI</small>
+                    <strong>Edit Manual (CorelDRAW)</strong>
+                    <span>Tanpa kuis kelulusan &amp; ubah nama satu per satu</span>
                   </div>
                 </div>
               </div>
