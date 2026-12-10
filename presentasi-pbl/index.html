@@ -71,8 +71,8 @@
     .arch-frame::before {
       content: "";
       position: absolute;
-      top: 64px;
-      bottom: 76px;
+      top: 56px;
+      bottom: 66px;
       left: 56px;
       right: 56px;
       border-left: 1px solid rgba(191, 219, 254, 0.08);
@@ -84,7 +84,7 @@
       position: relative;
       z-index: 2;
       display: grid;
-      grid-template-rows: 64px 1fr 76px;
+      grid-template-rows: 56px 1fr 66px;
       width: 100vw;
       height: 100vh;
     }
@@ -188,6 +188,9 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: thin;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -232,7 +235,7 @@
       width: 52px;
       height: 3.5px;
       background: linear-gradient(90deg, var(--crimson) 0%, #FB7185 100%);
-      margin-bottom: 18px;
+      margin-bottom: clamp(10px, 1.8vh, 18px);
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 560ms var(--ease-out) 80ms;
@@ -244,17 +247,17 @@
 
     .slide-heading {
       font-family: var(--font-display);
-      font-size: clamp(1.85rem, 2.7vw, 2.7rem);
+      font-size: clamp(1.5rem, 2.35vw, 2.35rem);
       font-weight: 700;
       line-height: 1.12;
       letter-spacing: -0.028em;
       color: var(--text-primary);
     }
     .slide-lead {
-      font-size: clamp(0.92rem, 1.05vw, 1.08rem);
-      line-height: 1.5;
+      font-size: clamp(0.85rem, 0.98vw, 1.02rem);
+      line-height: 1.45;
       color: var(--text-secondary);
-      margin-top: 10px;
+      margin-top: 6px;
     }
     .section-header-row {
       display: flex;
@@ -264,11 +267,11 @@
     }
     .section-kicker {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--crimson-bright);
-      margin-bottom: 8px;
+      margin-bottom: 4px;
       display: block;
     }
 
@@ -459,7 +462,8 @@
       flex-direction: column;
       justify-content: space-between;
       height: 100%;
-      padding: 36px 20px 30px;
+      padding: clamp(14px, 2.2vh, 28px) 20px clamp(12px, 1.8vh, 22px);
+      gap: clamp(10px, 1.6vh, 18px);
     }
     .team-grid {
       display: grid;
@@ -513,12 +517,13 @@
     }
     .slide-footnote {
       border-top: 1px solid var(--hairline);
-      padding-top: 14px;
+      padding-top: clamp(8px, 1.2vh, 12px);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-muted);
+      flex-shrink: 0;
     }
     .slide-footnote strong {
       color: var(--text-primary);
@@ -586,7 +591,7 @@
       display: grid;
       grid-template-columns: 56% 44%;
       align-items: center;
-      padding: 28px 24px 28px 40px;
+      padding: clamp(14px, 2vh, 24px) 20px clamp(14px, 2vh, 24px) 32px;
     }
 
     .callout-stack {
@@ -594,11 +599,11 @@
       z-index: 2;
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: clamp(10px, 1.4vh, 14px);
     }
     .callout-item {
       position: relative;
-      padding-right: 26px;
+      padding-right: 22px;
       opacity: 0;
       transform: translateY(14px);
       transition: opacity 460ms var(--ease-out), transform 460ms var(--ease-out);
@@ -612,7 +617,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .callout-num {
       font-family: var(--font-mono);
@@ -623,7 +628,7 @@
     }
     .callout-item h3 {
       font-family: var(--font-display);
-      font-size: 16.5px;
+      font-size: clamp(14.5px, 1.15vw, 16px);
       font-weight: 600;
       line-height: 1.25;
       color: var(--text-primary);
@@ -637,8 +642,8 @@
       background: linear-gradient(90deg, rgba(244, 63, 94, 0.72) 0%, rgba(191, 219, 254, 0.16) 100%);
     }
     .callout-item p {
-      font-size: 13px;
-      line-height: 1.42;
+      font-size: clamp(11.8px, 0.9vw, 12.8px);
+      line-height: 1.36;
       color: var(--text-secondary);
       padding-left: 26px;
       max-width: 50ch;
@@ -739,18 +744,18 @@
     .pillars-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      gap: clamp(12px, 1.6vh, 18px);
       margin: auto 0;
     }
     .pillar-card {
       position: relative;
-      border-radius: 16px;
+      border-radius: 14px;
       border: 1px solid var(--hairline);
       background: linear-gradient(155deg, rgba(15, 29, 58, 0.85) 0%, rgba(7, 14, 30, 0.92) 100%);
-      padding: 24px 26px;
+      padding: clamp(13px, 1.8vh, 20px) 20px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 6px;
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
       overflow: hidden;
     }
@@ -768,7 +773,7 @@
     }
     .pillar-tag {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10px;
       letter-spacing: 0.08em;
       color: var(--ice);
       font-weight: 600;
@@ -778,19 +783,19 @@
     }
     .pillar-card h3 {
       font-family: var(--font-display);
-      font-size: 20px;
+      font-size: clamp(16px, 1.35vw, 18.5px);
       font-weight: 700;
       color: var(--text-primary);
     }
     .pillar-list {
-      margin: 4px 0 0;
+      margin: 2px 0 0;
       padding-left: 18px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 4px;
       color: var(--text-secondary);
-      font-size: 13.5px;
-      line-height: 1.48;
+      font-size: clamp(11.8px, 0.9vw, 13px);
+      line-height: 1.36;
     }
 
     /* =========================================================================
@@ -974,7 +979,7 @@
       align-items: stretch;
     }
     .arch-panel {
-      border-radius: 16px;
+      border-radius: 14px;
       border: 1px solid var(--hairline);
       background: linear-gradient(160deg, rgba(15, 29, 58, 0.86) 0%, rgba(7, 14, 30, 0.94) 100%);
       overflow: hidden;
@@ -982,11 +987,11 @@
       flex-direction: column;
     }
     .arch-panel-head {
-      padding: 14px 20px;
+      padding: 10px 16px;
       background: rgba(13, 27, 56, 0.9);
       border-bottom: 1px solid var(--hairline);
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.06em;
       color: var(--ice);
@@ -995,42 +1000,42 @@
       color: var(--crimson-bright);
     }
     .arch-panel-body {
-      padding: 18px 20px;
+      padding: clamp(10px, 1.3vh, 14px) 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: clamp(7px, 1vh, 10px);
       flex: 1;
       justify-content: center;
     }
     .tech-row {
-      padding: 13px 15px;
+      padding: clamp(8px, 1vh, 11px) 13px;
       border-radius: 10px;
       border: 1px solid var(--hairline);
       background: rgba(5, 11, 24, 0.55);
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
     .tech-row small {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 9.5px;
       letter-spacing: 0.06em;
       color: var(--crimson-bright);
       text-transform: uppercase;
     }
     .tech-row strong {
       font-family: var(--font-display);
-      font-size: 15.5px;
+      font-size: clamp(13.5px, 1.05vw, 14.5px);
       color: var(--text-primary);
     }
     .tech-row span {
-      font-size: 12.5px;
+      font-size: clamp(11.3px, 0.85vw, 12px);
       color: var(--text-secondary);
-      line-height: 1.4;
+      line-height: 1.32;
     }
     .portal-card {
       position: relative;
-      padding: 16px 18px 16px 22px;
+      padding: clamp(9px, 1.2vh, 13px) 14px clamp(9px, 1.2vh, 13px) 18px;
       border-radius: 10px;
       border: 1px solid var(--hairline);
       background: rgba(5, 11, 24, 0.6);
@@ -1048,14 +1053,14 @@
     .portal-card.is-crimson::before { background: var(--crimson); }
     .portal-card h3 {
       font-family: var(--font-display);
-      font-size: 15.5px;
+      font-size: clamp(13.5px, 1.05vw, 14.5px);
       font-weight: 700;
       color: var(--text-primary);
-      margin-bottom: 5px;
+      margin-bottom: 3px;
     }
     .portal-card p {
-      font-size: 13px;
-      line-height: 1.48;
+      font-size: clamp(11.5px, 0.88vw, 12.4px);
+      line-height: 1.35;
       color: var(--text-secondary);
     }
 
@@ -1065,27 +1070,28 @@
     .showcase-2col {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      gap: 20px;
       margin: auto 0;
       align-items: start;
     }
     .showcase-3col {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      gap: 18px;
       margin: auto 0;
       align-items: start;
     }
     .showcase-card {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
     }
     .showcase-card .browser-frame img {
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 16 / 9.2;
+      max-height: 41vh;
     }
     .showcase-caption {
-      padding: 12px 16px;
+      padding: 10px 14px;
       border-radius: 10px;
       border: 1px solid var(--hairline);
       background: rgba(13, 25, 48, 0.72);
@@ -1094,22 +1100,22 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .showcase-caption-head h3 {
       font-family: var(--font-display);
-      font-size: 15.5px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--text-primary);
     }
     .showcase-caption-head span {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--ice);
     }
     .showcase-caption p {
-      font-size: 12.5px;
-      line-height: 1.45;
+      font-size: 12px;
+      line-height: 1.36;
       color: var(--text-secondary);
     }
 
@@ -1119,14 +1125,14 @@
     .closing-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-      margin-top: 14px;
+      gap: 18px;
+      margin-top: clamp(6px, 1vh, 12px);
     }
     .closing-card {
       border-radius: 14px;
       border: 1px solid var(--hairline);
       background: linear-gradient(165deg, rgba(15, 29, 58, 0.85) 0%, rgba(7, 14, 30, 0.92) 100%);
-      padding: 20px 22px;
+      padding: clamp(14px, 1.8vh, 18px) 18px;
       position: relative;
       overflow: hidden;
     }
@@ -1142,31 +1148,31 @@
     .closing-card:nth-child(2)::before { background: var(--crimson); }
     .closing-card span {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--crimson-bright);
       font-weight: 600;
       display: block;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .closing-card h3 {
       font-family: var(--font-display);
-      font-size: 16.5px;
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--text-primary);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .closing-card p {
-      font-size: 13px;
-      line-height: 1.48;
+      font-size: 12.5px;
+      line-height: 1.4;
       color: var(--text-secondary);
     }
     .closing-hero {
       position: relative;
-      margin-top: 18px;
+      margin-top: clamp(10px, 1.4vh, 16px);
       border-radius: 16px;
       border: 1px solid rgba(244, 63, 94, 0.36);
       background: linear-gradient(120deg, rgba(13, 27, 56, 0.95) 0%, rgba(8, 15, 34, 0.96) 65%, rgba(209, 31, 46, 0.16) 100%);
-      padding: 22px 32px;
+      padding: clamp(16px, 2vh, 22px) 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -1228,13 +1234,13 @@
       background: transparent;
       border: 0;
       border-right: 1px solid var(--hairline);
-      padding: 14px 16px;
+      padding: 10px 14px;
       text-align: left;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
       transition: background-color 180ms ease;
     }
     .chapter-btn:last-child { border-right: 0; }
@@ -1400,6 +1406,15 @@
       .pillar-card, .arch-panel, .showcase-card, .closing-card, .closing-hero {
         transition: none !important;
       }
+    }
+
+    @media (max-height: 760px) {
+      .deck-shell { grid-template-rows: 50px 1fr 56px; }
+      .arch-frame::before { top: 50px; bottom: 56px; }
+      .chapter-btn { padding: 7px 14px; }
+      .friction-device { padding: 14px; }
+      .friction-row { padding: 8px 10px; }
+      .timeline-nodes { height: 290px; }
     }
 
     @media (max-width: 960px) {
