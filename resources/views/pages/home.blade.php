@@ -177,18 +177,24 @@
                 @forelse($featuredCourses as $kelas)
                     <div class="bg-white rounded-2xl border border-[#F1F5F9] shadow-[0_10px_30px_-5px_rgba(15,23,42,0.05)] hover:shadow-[0_15px_35px_-5px_rgba(15,23,42,0.1)] transition-all duration-200 overflow-hidden flex flex-col justify-between group">
                         <!-- 16:9 Thumbnail -->
-                        <div class="relative aspect-video w-full p-4 bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#4C0519] border-b border-[#E2E8F0] flex flex-col justify-between">
-                            <div class="flex items-center justify-between">
-                                <span class="px-2.5 py-1 rounded bg-[#1E293B] text-[10px] font-mono text-[#E2E8F0] uppercase font-semibold">
+                        <div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#4C0519] border-b border-[#E2E8F0] flex flex-col justify-between p-4">
+                            @if($kelas->gambar_sampul && \Illuminate\Support\Facades\Storage::disk('public')->exists($kelas->gambar_sampul))
+                                <img src="{{ asset('storage/' . $kelas->gambar_sampul) }}"
+                                     alt="{{ $kelas->judul_kelas }}"
+                                     class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#0F172A]/80 via-[#0F172A]/20 to-[#0F172A]/40"></div>
+                            @endif
+                            <div class="relative z-10 flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded bg-[#0F172A]/85 backdrop-blur-sm border border-white/10 text-[10px] font-mono text-[#F8FAFC] uppercase font-semibold">
                                     {{ strtoupper($kelas->kategori_software) }} WORKSPACE
                                 </span>
-                                <svg class="w-4 h-4 text-[#64748B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <svg class="w-4 h-4 text-white/70" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
                                 </svg>
                             </div>
 
-                            <div>
-                                <span class="text-[11px] font-mono text-[#94A3B8]">
+                            <div class="relative z-10">
+                                <span class="text-[11px] font-mono text-white/85 drop-shadow-sm">
                                     16:9 &middot; HD STREAMING
                                 </span>
                             </div>
